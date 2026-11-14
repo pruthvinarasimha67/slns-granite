@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Granite Products Catalogue — SLNS GRANITE | Anantapur, AP{% endblock %}
+{% block meta_description %}Explore our comprehensive catalogue of Indian natural granite varieties including Black Granite, Steel Grey, White, Red, and Brown Granite slabs from SLNS Granite in Anantapur.{% endblock %}
+
+{% block content %}
+
+<!-- Header Banner -->
+<section class="section-wrapper-sm bg-darkest border-bottom border-dark">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-warning" aria-current="page">Products Catalogue</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+      <div>
+        <span class="section-label">Natural Stone Collections</span>
+        <h1 class="heading-architectural text-white mb-2">Granite Product Catalogue</h1>
+        <p class="text-secondary mb-0">
+          Showing <strong>{{ total_products }}</strong> stone varieties in cut gangsaw slabs, cutter slabs, and custom tiles.
+        </p>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">
+          <i class="bi bi-chat-square-quote"></i> Bulk Order Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter & Search Bar Strip -->
+<section class="bg-surface py-3 border-bottom border-dark">
+  <div class="container">
+    <form method="GET" action="{% url 'products:catalogue' %}" class="row g-2 align-items-center">
+      <!-- Search Input -->
+      <div class="col-lg-4 col-md-5">
+        <div class="input-group">
+          <span class="input-group-text bg-card border-light text-secondary"><i class="bi bi-search"></i></span>
+          <input type="text" name="q" value="{{ query }}" class="form-control form-control-dark" placeholder="Search by name, colour, finish...">
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <select name="category" class="form-select form-control-dark" onchange="this.form.submit()">
+          <option value="">All Categories ({{ categories|length }})</option>
+          {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if selected_category_slug == cat.slug %}selected{% endif %}>
+            {{ cat.name }} ({{ cat.products.count }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Finish Filter -->
+      <div class="col-lg-2 col-md-3 col-sm-6">
+        <select name="finish" class="form-select form-control-dark" onchange="this.form.submit()">
+          <option value="">Any Finish</option>
+          <option value="Polished" {% if finish_filter == 'Polished' %}selected{% endif %}>Mirror Polish</option>
+          <option value="Flamed" {% if finish_filter == 'Flamed' %}selected{% endif %}>Flamed (Anti-Skid)</option>
+          <option value="Honed" {% if finish_filter == 'Honed' %}selected{% endif %}>Honed (Matte)</option>
+          <option value="Leathered" {% if finish_filter == 'Leathered' %}selected{% endif %}>Leathered / Lapato</option>
+        </select>
+      </div>
+
+      <!-- Thickness Filter -->
+      <div class="col-lg-2 col-md-6 col-sm-6">
+        <select name="thickness" class="form-select form-control-dark" onchange="this.form.submit()">
+          <option value="">Any Thickness</option>
+          <option value="18mm" {% if thickness_filter == '18mm' %}selected{% endif %}>18 mm</option>
+          <option value="20mm" {% if thickness_filter == '20mm' %}selected{% endif %}>20 mm</option>
+          <option value="30mm" {% if thickness_filter == '30mm' %}selected{% endif %}>30 mm</option>
+        </select>
+      </div>
+
+      <!-- Submit / Reset -->
+      <div class="col-lg-1 col-md-6 col-sm-6 d-flex gap-2">
+        <button type="submit" class="btn btn-gold w-100" title="Apply Filters">
+          <i class="bi bi-funnel-fill"></i>
+        </button>
+        {% if query or selected_category_slug or finish_filter or thickness_filter %}
+        <a href="{% url 'products:catalogue' %}" class="btn btn-outline-stone" title="Clear Filters">
+          <i class="bi bi-x-circle"></i>
+        </a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Category Pills Navigation -->
+<section class="bg-primary py-3 border-bottom border-dark">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'products:catalogue' %}" class="filter-btn {% if not selected_category_slug %}active{% endif %}">
+        All Stones
+      </a>
+      {% for cat in categories %}
+      <a href="{% url 'products:catalogue' %}?category={{ cat.slug }}" class="filter-btn {% if selected_category_slug == cat.slug %}active{% endif %}">
+        {{ cat.name }} <span class="badge bg-dark ms-1 text-secondary">{{ cat.products.count }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Demonstration Content Notice Banner -->
+<div class="container mt-4">
+  <div class="p-3 bg-surface border border-secondary rounded d-flex align-items-center gap-3">
+    <i class="bi bi-info-circle-fill text-warning fs-3 flex-shrink-0"></i>
+    <div class="small text-secondary">
+      <strong class="text-white">Demonstration Catalogue Notice:</strong> The stone varieties, technical dimensions, and finishes presented below demonstrate standard granite families manufactured and supplied by SLNS Granite. Real batch lots, block sizes, and live square footage availability fluctuate; please contact <strong>M. OBanna</strong> directly at <strong>+91 9959247718</strong> for current inventory and factory prices.
+    </div>
+  </div>
+</div>
+
+<!-- Products Grid Section -->
+<section class="section-wrapper bg-primary">
+  <div class="container">
+    {% if page_obj %}
+    <div class="row g-4">
+      {% for product in page_obj %}
+      <div class="col-lg-4 col-md-6">
+        <div class="stone-card">
+          <div class="stone-card-img-wrap">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="stone-card-img">
+            {% else %}
+            <div class="d-flex align-items-center justify-content-center h-100 text-muted">No Image</div>
+            {% endif %}
+            <span class="stone-category-badge">{{ product.category.name }}</span>
+            <span class="stone-badge">{{ product.get_availability_status_display }}</span>
+          </div>
+
+          <div class="stone-card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h3 class="stone-title mb-0">
+                <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+              </h3>
+              {% if product.is_demonstration %}
+              <span class="demo-tag" title="Demonstration Catalogue Sample">Demo</span>
+              {% endif %}
+            </div>
+
+            <p class="text-secondary small mb-3 text-truncate-2" style="min-height: 40px;">
+              {{ product.description|truncatewords:16 }}
+            </p>
+
+            <ul class="stone-spec-list">
+              <li>
+                <span class="spec-label">Colour:</span>
+                <span class="spec-val">{{ product.colour }}</span>
+              </li>
+              <li>
+                <span class="spec-label">Thickness:</span>
+                <span class="spec-val">{{ product.thickness }}</span>
+              </li>
+              <li>
+                <span class="spec-label">Finishes:</span>
+                <span class="spec-val">{{ product.finish|truncatewords:3 }}</span>
+              </li>
+              <li>
+                <span class="spec-label">Dimensions:</span>
+                <span class="spec-val">{{ product.available_dimensions|truncatewords:4 }}</span>
+              </li>
+            </ul>
+
+            <div class="stone-card-footer">
+              <a href="{{ product.get_absolute_url }}" class="btn btn-outline-stone btn-sm">
+                Full Details
+              </a>
+              <button class="btn btn-gold btn-sm btn-trigger-enquiry" data-bs-toggle="modal" data-bs-target="#quoteModal" data-product-name="{{ product.name }}">
+                <i class="bi bi-tag-fill"></i> Request Price
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination Controls -->
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-5" aria-label="Catalogue pagination">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link bg-card border-dark text-white" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">&laquo; Previous</a>
+        </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+          <li class="page-item active"><span class="page-link bg-warning border-warning text-dark fw-bold">{{ num }}</span></li>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+          <li class="page-item"><a class="page-link bg-card border-dark text-white" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">{{ num }}</a></li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link bg-card border-dark text-white" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">Next &raquo;</a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-5 bg-card border border-dark rounded">
+      <i class="bi bi-search fs-1 text-warning mb-3 d-block"></i>
+      <h3 class="text-white">No granite varieties matched your filter.</h3>
+      <p class="text-secondary mb-4">Try clearing your search query or selecting a different category.</p>
+      <a href="{% url 'products:catalogue' %}" class="btn btn-outline-gold">View All Products</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

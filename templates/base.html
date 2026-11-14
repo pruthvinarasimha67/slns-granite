@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SLNS GRANITE — Built From Stone. Made To Last.{% endblock %}</title>
+  
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="{% block meta_description %}SLNS GRANITE is a professional granite manufacturing and supply business located in Anantapur, Andhra Pradesh, India. Specializing in high-quality natural stone slabs, precision cutting, and custom finishes.{% endblock %}">
+  <meta name="keywords" content="SLNS Granite, Granite Manufacturing Anantapur, Granite Suppliers Andhra Pradesh, Black Granite, Steel Grey Granite, Granite Slabs, Natural Stone, M OBanna">
+  <meta name="author" content="SLNS GRANITE">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="business.business">
+  <meta property="og:title" content="{% block og_title %}SLNS GRANITE — Granite Manufacturing & Supply in Anantapur{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Premium natural granite slabs, custom cutting, and finishes from Anantapur, Andhra Pradesh. Built From Stone. Made To Last.{% endblock %}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/hero_granite_bg.jpg">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}SLNS GRANITE — Built From Stone. Made To Last.{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Granite Manufacturing and Wholesale Supply in Anantapur, Andhra Pradesh.{% endblock %}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/hero_granite_bg.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/static/images/logo.png">
+
+  <!-- Google Fonts: Inter & Cinzel for Luxury Architectural Feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- SLNS Custom Industrial Luxury Stylesheet -->
+  <link rel="stylesheet" href="/static/css/slns-style.css">
+
+  <!-- Structured Data (JSON-LD) for LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "SLNS GRANITE",
+    "image": "{{ request.scheme }}://{{ request.get_host }}/static/images/hero_granite_bg.jpg",
+    "telephone": "{{ BUSINESS.PHONE }}",
+    "email": "{{ BUSINESS.EMAIL }}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Anantapur",
+      "addressRegion": "Andhra Pradesh",
+      "addressCountry": "IN"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "{{ BUSINESS.OWNER }}"
+    },
+    "slogan": "{{ BUSINESS.TAGLINE }}",
+    "description": "Professional granite manufacturing and supply business offering quality natural stone products, gangsaw slabs, and custom finishes in Anantapur, Andhra Pradesh."
+  }
+  </script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Top Contact & Location Bar -->
+  <div class="top-notice-bar d-none d-md-block">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="gold-dot"></span>
+          <span><strong>{{ BUSINESS.NAME }}</strong> • Location: {{ BUSINESS.LOCATION }}</span>
+        </div>
+        <div class="d-flex gap-4">
+          <a href="tel:{{ BUSINESS.PHONE_RAW }}"><i class="bi bi-telephone-fill me-1 text-warning"></i> {{ BUSINESS.PHONE }}</a>
+          <a href="mailto:{{ BUSINESS.EMAIL }}"><i class="bi bi-envelope-fill me-1 text-warning"></i> {{ BUSINESS.EMAIL }}</a>
+          <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1 text-success"></i> WhatsApp Chat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-slns">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-slns" href="{% url 'core:home' %}">
+        <div class="brand-diamond">
+          <div class="brand-diamond-inner">S</div>
+        </div>
+        <div class="brand-text-block">
+          <span class="brand-title">{{ BUSINESS.NAME }}</span>
+          <span class="brand-subtitle">Anantapur • Stone Manufacturing</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#slnsNav" aria-controls="slnsNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-1 text-warning"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="slnsNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-slns" href="{% url 'core:home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-slns" href="{% url 'company:about' %}">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-slns" href="{% url 'products:catalogue' %}">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-slns" href="{% url 'company:manufacturing' %}">Manufacturing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-slns" href="{% url 'gallery:list' %}">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-slns" href="{% url 'core:contact' %}">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">
+              <i class="bi bi-chat-square-quote-fill"></i> Get a Quote
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Global Django Flash Messages -->
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+      <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Main Content Block -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Chat with SLNS Granite on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span>WhatsApp Us</span>
+  </a>
+
+  <!-- Universal Quote / Enquiry Modal -->
+  <div class="modal fade" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-content-dark">
+        <div class="modal-header modal-header-dark">
+          <div>
+            <span class="section-label">SLNS Granite • Direct Inquiries</span>
+            <h4 class="modal-title heading-architectural" id="quoteModalTitle">Request a Granite Quotation</h4>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-dark">
+          <p class="text-secondary mb-4">
+            Connect directly with <strong>{{ BUSINESS.NAME }}</strong> in Anantapur. Share your required stone variety, dimensions, finish, or area in square feet.
+          </p>
+
+          <form action="{% url 'enquiries:submit' %}" method="POST" class="ajax-enquiry-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            
+            <!-- Honeypot Anti-Spam (Hidden) -->
+            <input type="text" name="website_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-dark">Your Name / Business Name *</label>
+                <input type="text" name="name" class="form-control form-control-dark" placeholder="e.g. Ramesh Kumar / Infra Builders" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Phone / WhatsApp Number *</label>
+                <input type="tel" name="phone" class="form-control form-control-dark" placeholder="+91 9959247718" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Email Address (Optional)</label>
+                <input type="email" name="email" class="form-control form-control-dark" placeholder="contact@example.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Granite Product / Stone Variety</label>
+                <input type="text" name="product_interested" class="form-control form-control-dark" placeholder="e.g. Absolute Black, Steel Grey">
+              </div>
+              <div class="col-md-12">
+                <label class="form-label-dark">Approximate Quantity / Dimensions</label>
+                <input type="text" name="quantity" class="form-control form-control-dark" placeholder="e.g. 500 sq ft / 18mm thickness / Cut slabs">
+              </div>
+              <div class="col-md-12">
+                <label class="form-label-dark">Message & Project Details *</label>
+                <textarea name="message" rows="3" class="form-control form-control-dark" placeholder="Please specify required finish (Polished, Flamed, Honed), destination city, or timeline..." required></textarea>
+              </div>
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-gold w-100 py-3">
+                  <i class="bi bi-send-fill"></i> Submit Quotation Request
+                </button>
+              </div>
+            </div>
+            
+            <div class="form-status-alert d-none"></div>
+          </form>
+
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-dark text-muted small">
+            <span><i class="bi bi-shield-check text-warning me-1"></i> Direct response from M. OBanna</span>
+            <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="text-success"><i class="bi bi-whatsapp"></i> Instant WhatsApp Chat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Lightbox Modal -->
+  <div class="lightbox-modal" id="slnsLightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="slnsLightboxClose" aria-label="Close Lightbox">&times;</button>
+      <img src="" alt="SLNS Granite Stone Slab Preview" id="slnsLightboxImg">
+      <div class="lightbox-caption-text" id="slnsLightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Industrial Luxury Footer -->
+  <footer class="footer-slns">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Col 1: Brand & Identity -->
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-diamond" style="width:32px; height:32px;">
+              <div class="brand-diamond-inner" style="font-size:0.8rem;">S</div>
+            </div>
+            <span class="brand-title" style="font-size:1.15rem;">{{ BUSINESS.NAME }}</span>
+          </div>
+          <p class="text-secondary small mb-3">
+            {{ BUSINESS.TAGLINE }}
+          </p>
+          <p class="text-secondary small">
+            A professional granite manufacturing and supply business based in Anantapur, Andhra Pradesh. Delivering high-quality natural stone products, precision gangsaw slabs, and architectural stone solutions.
+          </p>
+          <div class="mt-3">
+            <span class="badge bg-dark border border-secondary text-warning small px-2 py-1">
+              Owner: {{ BUSINESS.OWNER }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-heading">Company</h5>
+          <ul class="footer-links-list">
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'company:about' %}">About SLNS</a></li>
+            <li><a href="{% url 'products:catalogue' %}">Products Catalogue</a></li>
+            <li><a href="{% url 'company:manufacturing' %}">Manufacturing Process</a></li>
+            <li><a href="{% url 'gallery:list' %}">Visual Gallery</a></li>
+            <li><a href="{% url 'core:contact' %}">Contact & Inquiries</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Popular Granite Types -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-heading">Stone Collections</h5>
+          <ul class="footer-links-list">
+            <li><a href="{% url 'products:catalogue' %}?category=black-granite">Black Granite</a></li>
+            <li><a href="{% url 'products:catalogue' %}?category=grey-granite">Grey Granite</a></li>
+            <li><a href="{% url 'products:catalogue' %}?category=white-granite">White Granite</a></li>
+            <li><a href="{% url 'products:catalogue' %}?category=red-granite">Red Granite</a></li>
+            <li><a href="{% url 'products:catalogue' %}?category=brown-granite">Brown Granite</a></li>
+            <li><a href="{% url 'products:catalogue' %}?category=other-natural-stones">Other Natural Stones</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Verified Contact -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-heading">Reach Out</h5>
+          <div class="footer-contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div>
+              <span class="text-white d-block fw-semibold">Processing Facility</span>
+              <span class="small">{{ BUSINESS.LOCATION }}</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <div>
+              <span class="text-white d-block fw-semibold">Call Management</span>
+              <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="small">{{ BUSINESS.PHONE }}</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <div>
+              <span class="text-white d-block fw-semibold">Email Correspondence</span>
+              <a href="mailto:{{ BUSINESS.EMAIL }}" class="small">{{ BUSINESS.EMAIL }}</a>
+            </div>
+          </div>
+          <div class="mt-3">
+            <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-whatsapp-direct btn-sm w-100">
+              <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Disclaimer & Copyright -->
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-7 mb-2 mb-md-0">
+            <p class="mb-0">
+              © {% now "Y" %} <strong>{{ BUSINESS.NAME }}</strong>. All rights reserved. Built From Stone. Made To Last.
+            </p>
+            <p class="text-muted mt-1" style="font-size: 0.72rem;">
+              * Note: Sample catalogue entries and visual representations are provided as demonstration content to showcase stone cutting and finishing capabilities until replaced by live inventory.
+            </p>
+          </div>
+          <div class="col-md-5 text-md-end">
+            <a href="{% url 'core:contact' %}" class="text-secondary small me-3">Contact Support</a>
+            <a href="{% url 'core:sitemap_xml' %}" class="text-secondary small me-3">Sitemap</a>
+            <a href="/admin/" class="text-secondary small"><i class="bi bi-lock-fill"></i> Management Portal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SLNS Main Interactive Script -->
+  <script src="/static/js/slns-main.js"></script>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

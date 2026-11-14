@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+
+{% block title %}SLNS GRANITE — Built From Stone. Made To Last. | Anantapur, AP{% endblock %}
+
+{% block content %}
+
+<!-- 1. CINEMATIC INDUSTRIAL HERO SECTION -->
+<section class="hero-industrial">
+  <div class="container position-relative" style="z-index: 2;">
+    <div class="row align-items-center">
+      <div class="col-lg-9 col-xl-8">
+        <div class="hero-tagline-badge">
+          <i class="bi bi-diamond-fill text-warning me-1"></i>
+          <span>Granite Manufacturing & Supply • Anantapur, AP</span>
+        </div>
+        <h1 class="hero-title">
+          BUILT FROM STONE.<br>
+          <span style="color: var(--gold-light);">MADE TO LAST.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Premium Granite Manufacturing & Supply in Anantapur, Andhra Pradesh. Delivering high-density natural stone slabs, gangsaw cut-to-size dimensions, and architectural surface finishes engineered for endurance.
+        </p>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <a href="{% url 'products:catalogue' %}" class="btn btn-gold btn-lg">
+            <i class="bi bi-grid-3x3-gap-fill"></i> Explore Our Granite
+          </a>
+          <button class="btn btn-outline-gold btn-lg" data-bs-toggle="modal" data-bs-target="#quoteModal">
+            <i class="bi bi-chat-square-quote"></i> Request a Quote
+          </button>
+          <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-whatsapp-direct btn-lg ms-md-2">
+            <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+        <div class="d-flex align-items-center gap-4 mt-4 pt-3 border-top border-dark text-secondary small">
+          <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Direct Quarry & Factory Supply</span>
+          <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Custom Slab Thicknesses</span>
+          <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Regional Dispatch Across AP & South India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CORE CAPABILITIES STRIP -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="bi bi-bounding-box-circles"></i></div>
+          <div>
+            <div class="stat-title">Quarry Block Sourcing</div>
+            <p class="stat-desc">Carefully selected high-density stone blocks inspected for structural purity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="bi bi-scissors"></i></div>
+          <div>
+            <div class="stat-title">Precision Slicing</div>
+            <p class="stat-desc">Gangsaw and wire saw cutting to exact 18mm, 20mm, 30mm calibration.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="bi bi-stars"></i></div>
+          <div>
+            <div class="stat-title">Custom Finishes</div>
+            <p class="stat-desc">Mirror Polish, Thermal Flamed, Honed Matte, and Leathered textures.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="bi bi-truck"></i></div>
+          <div>
+            <div class="stat-title">Secure Wooden Crating</div>
+            <p class="stat-desc">Reinforced timber packing with transit cushioning for zero-damage logistics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMPANY INTRODUCTION -->
+<section class="section-wrapper bg-darkest">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-label">Established Stone Manufacturing</span>
+        <h2 class="section-title">Rooted in Anantapur Stone Craftsmanship</h2>
+        <p class="section-lead mb-4">
+          <strong>SLNS GRANITE</strong> operates as a specialized granite manufacturing and supply business managed by <strong>M. OBanna</strong>. Sited strategically in Anantapur, Andhra Pradesh, we bridge the gap between heavy quarry block sourcing and refined architectural stone supply.
+        </p>
+        <p class="text-secondary mb-4">
+          Our core objective is straightforward: provide natural stone buyers, contractors, and project owners with dependable quality granite. From uniform pitch Black Granites to crystalline Steel Greys and deep Browns, each slab is cut, surfaced, and inspected to ensure dimensional stability and lasting visual strength.
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <div class="p-3 bg-surface border border-dark rounded">
+              <span class="text-warning fw-bold d-block mb-1"><i class="bi bi-gem"></i> Natural Stone Integrity</span>
+              <span class="small text-secondary">Pure igneous granite characterized by superior compressive strength and scratch resistance.</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 bg-surface border border-dark rounded">
+              <span class="text-warning fw-bold d-block mb-1"><i class="bi bi-geo-alt"></i> Anantapur Location</span>
+              <span class="small text-secondary">Central highway connectivity serving Andhra Pradesh, Bengaluru corridor, and South Indian markets.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3">
+          <a href="{% url 'company:about' %}" class="btn btn-outline-gold">
+            Learn More About Us <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-stone">
+            <i class="bi bi-telephone"></i> Call M. OBanna
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <div class="border border-dark p-2 bg-surface rounded">
+            <img src="/static/images/banner_granite_bg.jpg" alt="SLNS Granite Factory Slabs" class="img-fluid rounded w-100" style="object-fit: cover; max-height: 440px;">
+          </div>
+          <!-- Decorative Stone Overlay Badge -->
+          <div class="p-3 bg-card border border-gold rounded position-absolute bottom-0 start-0 m-4 d-none d-sm-block shadow-lg" style="max-width: 280px; backdrop-filter: blur(8px);">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <i class="bi bi-shield-fill-check text-warning"></i>
+              <strong class="text-white small">Direct Factory Pricing</strong>
+            </div>
+            <p class="text-secondary small mb-0">Competitive wholesale and cut-to-size rates without intermediary markups.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURED GRANITE COLLECTIONS -->
+<section class="section-wrapper bg-primary">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+      <div>
+        <span class="section-label">Signature Natural Stones</span>
+        <h2 class="section-title mb-2">Featured Granite Collections</h2>
+        <p class="section-lead mb-0">Explore our most popular granite varieties for countertops, flooring, and exterior facades.</p>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <a href="{% url 'products:catalogue' %}" class="btn btn-outline-gold">
+          View All Products <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Category Filter Quick Pills -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="{% url 'products:catalogue' %}" class="filter-btn active">All Collections</a>
+      {% for cat in categories %}
+      <a href="{% url 'products:catalogue' %}?category={{ cat.slug }}" class="filter-btn">{{ cat.name }}</a>
+      {% endfor %}
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+      {% for product in featured_products %}
+      <div class="col-lg-4 col-md-6">
+        <div class="stone-card">
+          <div class="stone-card-img-wrap">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="stone-card-img">
+            {% else %}
+            <div class="d-flex align-items-center justify-content-center h-100 text-muted">No Image</div>
+            {% endif %}
+            <span class="stone-category-badge">{{ product.category.name }}</span>
+            <span class="stone-badge">{{ product.get_availability_status_display }}</span>
+          </div>
+          <div class="stone-card-body">
+            <h3 class="stone-title">
+              <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+            </h3>
+            <p class="text-secondary small mb-2 text-truncate-2" style="min-height: 42px;">
+              {{ product.description|truncatewords:16 }}
+            </p>
+
+            <ul class="stone-spec-list">
+              <li>
+                <span class="spec-label">Colour:</span>
+                <span class="spec-val">{{ product.colour }}</span>
+              </li>
+              <li>
+                <span class="spec-label">Thickness:</span>
+                <span class="spec-val">{{ product.thickness }}</span>
+              </li>
+              <li>
+                <span class="spec-label">Finishes:</span>
+                <span class="spec-val">{{ product.finish|truncatewords:4 }}</span>
+              </li>
+            </ul>
+
+            <div class="stone-card-footer">
+              <a href="{{ product.get_absolute_url }}" class="btn btn-outline-stone btn-sm">
+                View Specifications
+              </a>
+              <button class="btn btn-gold btn-sm btn-trigger-enquiry" data-bs-toggle="modal" data-bs-target="#quoteModal" data-product-name="{{ product.name }}">
+                Request Price
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <p class="text-muted small mb-3">
+        * Displayed catalogue items illustrate standard stone families, cutting options, and finishes. Contact M. OBanna for current slab availability.
+      </p>
+      <a href="{% url 'products:catalogue' %}" class="btn btn-gold btn-lg">
+        Explore Complete Catalogue ({{ categories|length }} Categories)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MANUFACTURING CAPABILITIES PREVIEW -->
+<section class="section-wrapper bg-surface border-top border-bottom border-dark">
+  <div class="container">
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-8">
+        <span class="section-label">Industrial Processing Standards</span>
+        <h2 class="section-title">Precision Manufacturing & Sizing</h2>
+        <p class="section-lead">
+          Granite requires disciplined cutting technology and rigorous surface calibration. Here is how SLNS Granite processes raw natural stone blocks into architectural slabs.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="{% url 'company:manufacturing' %}" class="btn btn-outline-gold">
+          Detailed Process Workflow <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      {% for step in process_steps %}
+      <div class="col-lg-3 col-md-6">
+        <div class="process-step-card">
+          <div class="step-number-badge">0{{ step.step_number }}</div>
+          <h4 class="step-title">{{ step.title }}</h4>
+          <div class="step-subtitle">{{ step.subtitle }}</div>
+          <p class="step-desc">{{ step.description|truncatewords:20 }}</p>
+          <ul class="step-points">
+            {% for pt in step.get_points_list|slice:":2" %}
+            <li>{{ pt }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6. QUALITY COMMITMENT & WHY CHOOSE SLNS -->
+<section class="section-wrapper bg-darkest">
+  <div class="container">
+    <div class="text-center max-w-700 mx-auto mb-5">
+      <span class="section-label">Engineered For Endurance</span>
+      <h2 class="section-title">Why Builders & Contractors Choose SLNS Granite</h2>
+      <p class="section-lead mx-auto">
+        We prioritize transparency, structural stone integrity, and dependable trade communication.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-aspect-ratio-fill"></i></div>
+          <h4 class="text-white mb-2">Dimensional Precision</h4>
+          <p class="text-secondary small mb-0">
+            Strict calibration ensuring uniform slab thickness across all edges (18mm, 20mm, 30mm) for seamless leveling during installation.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-brightness-high-fill"></i></div>
+          <h4 class="text-white mb-2">Mirror Polish & Specialized Finishes</h4>
+          <p class="text-secondary small mb-0">
+            Multi-head abrasive polishing providing high reflectivity and rich depth, alongside thermal flamed and leathered anti-skid textures.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-box-seam-fill"></i></div>
+          <h4 class="text-white mb-2">Seaworthy & Road-Safe Packaging</h4>
+          <p class="text-secondary small mb-0">
+            Robust wooden crates with vertical slab spacing and protective cushioning to eliminate micro-cracking and transit abrasion.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-geo-fill"></i></div>
+          <h4 class="text-white mb-2">Strategic Anantapur Hub</h4>
+          <p class="text-secondary small mb-0">
+            Well-connected transport access allowing fast road dispatch across Andhra Pradesh, Telangana, Bengaluru, and neighboring South Indian regions.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-currency-rupee"></i></div>
+          <h4 class="text-white mb-2">Direct Owner Communication</h4>
+          <p class="text-secondary small mb-0">
+            Direct coordination with business owner M. OBanna. Clear pricing, honest availability updates, and prompt technical support.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-shield-shaded"></i></div>
+          <h4 class="text-white mb-2">No Artificial Fillers</h4>
+          <p class="text-secondary small mb-0">
+            Authentic natural stone without synthetic color enhancements or artificial resin masking. Built from stone. Made to last.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VISUAL GALLERY PREVIEW -->
+<section class="section-wrapper bg-primary">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+      <div>
+        <span class="section-label">Showroom & Stockyard Visuals</span>
+        <h2 class="section-title mb-2">Granite Texture & Slabs Gallery</h2>
+        <p class="section-lead mb-0">High-resolution views of natural stone textures, cut gangsaw slabs, and processing lines.</p>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <a href="{% url 'gallery:list' %}" class="btn btn-outline-gold">
+          Open Full Gallery <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="gallery-grid">
+      {% for item in gallery_preview %}
+      <div class="gallery-card" data-lightbox-src="{% if item.image %}{{ item.image.url }}{% else %}/static/images/banner_granite_bg.jpg{% endif %}" data-lightbox-caption="{{ item.title }} — {{ item.caption }}">
+        {% if item.image %}
+        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+        {% else %}
+        <img src="/static/images/banner_granite_bg.jpg" alt="{{ item.title }}">
+        {% endif %}
+        <div class="gallery-overlay">
+          <span class="gallery-overlay-cat">{{ item.category.name }}</span>
+          <h5 class="gallery-overlay-title">{{ item.title }}</h5>
+          <p class="gallery-overlay-caption mb-0">{{ item.caption }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 8. CUSTOMER ENQUIRY & CALL TO ACTION -->
+<section class="section-wrapper bg-surface border-top border-dark" id="enquiry-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="section-label">Direct Factory Enquiries</span>
+        <h2 class="section-title">Request a Custom Granite Quotation</h2>
+        <p class="text-secondary mb-4">
+          Looking for premium granite slabs, cut-to-size steps, or bulk supply for commercial or residential projects? Share your requirements with <strong>M. OBanna</strong> for prompt pricing and dispatch timelines.
+        </p>
+
+        <div class="contact-block-item">
+          <div class="contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="contact-info-title">Phone & Direct Call</div>
+            <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="contact-info-val">{{ BUSINESS.PHONE }}</a>
+            <div class="contact-info-sub">Available for project inquiries and orders</div>
+          </div>
+        </div>
+
+        <div class="contact-block-item">
+          <div class="contact-icon-box"><i class="bi bi-whatsapp"></i></div>
+          <div>
+            <div class="contact-info-title">Instant WhatsApp</div>
+            <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="contact-info-val text-success">
+              +{{ BUSINESS.PHONE_RAW }}
+            </a>
+            <div class="contact-info-sub">Fast photo sharing and slab specifications</div>
+          </div>
+        </div>
+
+        <div class="contact-block-item">
+          <div class="contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <div class="contact-info-title">Facility Location</div>
+            <div class="contact-info-val">{{ BUSINESS.LOCATION }}</div>
+            <div class="contact-info-sub">Strategic road access across Andhra Pradesh & Karnataka</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="form-card-dark">
+          <h4 class="heading-architectural text-white mb-2">Send Granite Enquiry</h4>
+          <p class="text-secondary small mb-4">
+            Fill in your details below. We save every enquiry into our secure system and respond promptly.
+          </p>
+
+          <form action="{% url 'enquiries:submit' %}" method="POST" class="ajax-enquiry-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <input type="text" name="website_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-dark">Full Name / Company *</label>
+                {{ enquiry_form.name }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Phone / WhatsApp Number *</label>
+                {{ enquiry_form.phone }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Email Address (Optional)</label>
+                {{ enquiry_form.email }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-dark">Granite Variety</label>
+                {{ enquiry_form.product_interested }}
+              </div>
+              <div class="col-md-12">
+                <label class="form-label-dark">Approximate Area / Quantity</label>
+                {{ enquiry_form.quantity }}
+              </div>
+              <div class="col-md-12">
+                <label class="form-label-dark">Project Specifications & Message *</label>
+                {{ enquiry_form.message }}
+              </div>
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-gold w-100 py-3">
+                  <i class="bi bi-send-fill"></i> Submit Enquiry to SLNS Granite
+                </button>
+              </div>
+            </div>
+
+            <div class="form-status-alert d-none"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}About Us — SLNS GRANITE | Anantapur, Andhra Pradesh{% endblock %}
+{% block meta_description %}Learn about SLNS GRANITE, an established granite manufacturing and supply business managed by M. OBanna in Anantapur, Andhra Pradesh.{% endblock %}
+
+{% block content %}
+
+<!-- Header Banner -->
+<section class="section-wrapper-sm bg-darkest border-bottom border-dark">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-warning" aria-current="page">About Us</li>
+      </ol>
+    </nav>
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="section-label">Company Profile & Leadership</span>
+        <h1 class="heading-architectural text-white mb-2">About SLNS GRANITE</h1>
+        <p class="section-lead mb-0">
+          Built From Stone. Made To Last. A professional granite manufacturing and supply enterprise delivering dependable natural stone solutions from Anantapur, Andhra Pradesh.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Company Overview & Leadership Section -->
+<section class="section-wrapper bg-primary">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="section-label">Leadership & Origin</span>
+        <h2 class="section-title">A Commitment to Natural Stone Excellence</h2>
+        <p class="lead text-secondary mb-3">
+          <strong>SLNS GRANITE</strong> is a dedicated granite manufacturing and supply firm founded and operated under the direct leadership of <strong>M. OBanna</strong> in Anantapur, Andhra Pradesh.
+        </p>
+        <p class="text-secondary mb-3">
+          Our business is focused on practical stone craftsmanship: procuring sound granite blocks from renowned regional quarries, slicing them with precision blades, applying tailored architectural finishes, and supplying project builders, contractors, and home creators with durable stone products.
+        </p>
+        <p class="text-secondary mb-4">
+          Rather than relying on unverified claims, we ground our reputation in direct owner accountability, rigorous thickness tolerances, and transparent transactions. Every client speaks directly with decision-makers who understand granite density, finish behavior, and transport packaging.
+        </p>
+
+        <!-- Leadership Highlight Box -->
+        <div class="p-3 bg-surface border border-gold rounded mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="stat-icon" style="border-color: var(--gold-primary);">
+              <i class="bi bi-person-badge-fill fs-3 text-warning"></i>
+            </div>
+            <div>
+              <span class="text-warning small text-uppercase letter-spacing-1 fw-bold">Business Owner & Management</span>
+              <h4 class="text-white mb-0">M. OBanna</h4>
+              <span class="text-secondary small">Head of Operations & Client Relationships • SLNS Granite</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3">
+          <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-gold">
+            <i class="bi bi-telephone-fill"></i> Speak With M. OBanna
+          </a>
+          <a href="{% url 'core:contact' %}" class="btn btn-outline-gold">
+            Contact Details <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="p-2 bg-surface border border-dark rounded">
+          <img src="/static/images/banner_granite_bg.jpg" alt="SLNS Granite Factory Slabs" class="img-fluid rounded w-100" style="object-fit: cover; max-height: 480px;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Business Focus & Core Pillars -->
+<section class="section-wrapper bg-surface border-top border-bottom border-dark">
+  <div class="container">
+    <div class="text-center max-w-700 mx-auto mb-5">
+      <span class="section-label">Operational Focus</span>
+      <h2 class="section-title">The Core Focus of SLNS Granite</h2>
+      <p class="section-lead mx-auto">
+        Clear, uncompromised fundamentals driving every square foot of granite we cut and supply.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-gem"></i></div>
+          <h4 class="text-white mb-2">Natural Stone Integrity</h4>
+          <p class="text-secondary small mb-0">
+            We focus exclusively on genuine natural granite and stone varieties. No composite fillers, artificial coloration, or disguised substandard material.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-rulers"></i></div>
+          <h4 class="text-white mb-2">Precision Sizing & Calibration</h4>
+          <p class="text-secondary small mb-0">
+            Executing cut-to-size orders to strict millimeter tolerances so architects and tile installers experience minimal site rectification.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="p-4 bg-card border border-dark rounded h-100">
+          <div class="fs-2 text-warning mb-3"><i class="bi bi-hand-thumbs-up-fill"></i></div>
+          <h4 class="text-white mb-2">Direct Trade Relationships</h4>
+          <p class="text-secondary small mb-0">
+            Building long-term goodwill with civil engineers, developers, and local builders through honest batch reporting, competitive pricing, and on-time dispatch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Regional Location & Logistics Advantage -->
+<section class="section-wrapper bg-darkest">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="section-label">Strategic Connectivity</span>
+        <h2 class="section-title">Anantapur, Andhra Pradesh</h2>
+        <p class="text-secondary mb-4">
+          Anantapur is strategically situated along key national and state highway transit networks, connecting central Andhra Pradesh directly to the Bengaluru metropolitan corridor, Telangana, and broader South India.
+        </p>
+        <div class="p-3 bg-surface border border-dark rounded mb-3">
+          <span class="text-warning fw-bold d-block mb-1"><i class="bi bi-truck-flatbed"></i> Road Freight Advantage</span>
+          <span class="small text-secondary">Fast road transport to construction sites, stockists, and processing centers with direct crane loading.</span>
+        </div>
+        <div class="p-3 bg-surface border border-dark rounded mb-4">
+          <span class="text-warning fw-bold d-block mb-1"><i class="bi bi-shield-lock-fill"></i> Secure Timber Crating</span>
+          <span class="small text-secondary">Every shipment is bound in reinforced wooden crates with foam cushioning to ensure zero transit damage.</span>
+        </div>
+        <a href="{% url 'core:contact' %}" class="btn btn-gold">
+          Visit Our Facility or Inquire <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="p-4 bg-surface border border-dark rounded">
+          <h4 class="text-white mb-3">Business Information Summary</h4>
+          <ul class="list-unstyled text-secondary small mb-0">
+            <li class="py-2 border-bottom border-dark d-flex justify-content-between">
+              <span>Business Entity:</span>
+              <strong class="text-white">{{ BUSINESS.NAME }}</strong>
+            </li>
+            <li class="py-2 border-bottom border-dark d-flex justify-content-between">
+              <span>Proprietor / Owner:</span>
+              <strong class="text-white">{{ BUSINESS.OWNER }}</strong>
+            </li>
+            <li class="py-2 border-bottom border-dark d-flex justify-content-between">
+              <span>Core Business:</span>
+              <strong class="text-white">Granite Manufacturing & Supply</strong>
+            </li>
+            <li class="py-2 border-bottom border-dark d-flex justify-content-between">
+              <span>Headquarters:</span>
+              <strong class="text-white">{{ BUSINESS.LOCATION }}</strong>
+            </li>
+            <li class="py-2 border-bottom border-dark d-flex justify-content-between">
+              <span>Contact Number:</span>
+              <strong class="text-warning">{{ BUSINESS.PHONE }}</strong>
+            </li>
+            <li class="py-2 d-flex justify-content-between">
+              <span>Official Email:</span>
+              <strong class="text-white">{{ BUSINESS.EMAIL }}</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

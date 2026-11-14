@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error (500) — SLNS GRANITE{% endblock %}
+
+{% block content %}
+<section class="section-wrapper bg-darkest text-center" style="min-height: 65vh; display: flex; align-items: center;">
+  <div class="container">
+    <div class="brand-diamond mx-auto mb-4" style="width: 60px; height: 60px;">
+      <div class="brand-diamond-inner fs-4">500</div>
+    </div>
+    <span class="section-label">Server Notice</span>
+    <h1 class="heading-architectural text-white mb-3">Temporary Processing Interruption</h1>
+    <p class="text-secondary max-w-700 mx-auto mb-4" style="max-width: 550px;">
+      Our servers encountered an unexpected situation. Please try reloading the page, or contact M. OBanna directly for immediate assistance.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{% url 'core:home' %}" class="btn btn-gold">
+        <i class="bi bi-house-door-fill"></i> Return Home
+      </a>
+      <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-gold">
+        <i class="bi bi-telephone-fill"></i> Call {{ BUSINESS.PHONE }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
