@@ -73,12 +73,12 @@
     <div class="container">
       <div class="d-flex justify-content-between align-items-center">
         <div>
-          <span class="gold-dot"></span>
+          <span class="blue-dot"></span>
           <span><strong>{{ BUSINESS.NAME }}</strong> • Location: {{ BUSINESS.LOCATION }}</span>
         </div>
         <div class="d-flex gap-4">
-          <a href="tel:{{ BUSINESS.PHONE_RAW }}"><i class="bi bi-telephone-fill me-1 text-warning"></i> {{ BUSINESS.PHONE }}</a>
-          <a href="mailto:{{ BUSINESS.EMAIL }}"><i class="bi bi-envelope-fill me-1 text-warning"></i> {{ BUSINESS.EMAIL }}</a>
+          <a href="tel:{{ BUSINESS.PHONE_RAW }}"><i class="bi bi-telephone-fill me-1" style="color: #38bdf8;"></i> {{ BUSINESS.PHONE }}</a>
+          <a href="mailto:{{ BUSINESS.EMAIL }}"><i class="bi bi-envelope-fill me-1" style="color: #38bdf8;"></i> {{ BUSINESS.EMAIL }}</a>
           <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1 text-success"></i> WhatsApp Chat</a>
         </div>
       </div>
@@ -98,8 +98,8 @@
         </div>
       </a>
 
-      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#slnsNav" aria-controls="slnsNav" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="bi bi-list fs-1 text-warning"></i>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#slnsNav" aria-controls="slnsNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-1 text-primary"></i>
       </button>
 
       <div class="collapse navbar-collapse" id="slnsNav">
@@ -164,7 +164,7 @@
             <span class="section-label">SLNS Granite • Direct Inquiries</span>
             <h4 class="modal-title heading-architectural" id="quoteModalTitle">Request a Granite Quotation</h4>
           </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body modal-body-dark">
           <p class="text-secondary mb-4">

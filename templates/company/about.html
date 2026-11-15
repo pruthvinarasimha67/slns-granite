@@ -44,14 +44,14 @@
         </p>
 
         <!-- Leadership Highlight Box -->
-        <div class="p-3 bg-surface border border-gold rounded mb-4">
+        <div class="p-3 bg-surface border border-gold rounded mb-4 shadow-sm">
           <div class="d-flex align-items-center gap-3">
-            <div class="stat-icon" style="border-color: var(--blue-light); color: var(--blue-light);">
-              <i class="bi bi-person-badge-fill fs-3 text-warning"></i>
+            <div class="stat-icon" style="border-color: var(--blue-primary); color: var(--blue-primary); background: var(--blue-soft);">
+              <i class="bi bi-person-badge-fill fs-3 text-primary"></i>
             </div>
             <div>
-              <span class="text-warning small text-uppercase letter-spacing-1 fw-bold">Business Owner & Management</span>
-              <h4 class="text-white mb-0">M. OBanna</h4>
+              <span class="text-primary small text-uppercase letter-spacing-1 fw-bold">Business Owner & Management</span>
+              <h4 class="mb-0" style="color: var(--text-heading);">M. OBanna</h4>
               <span class="text-secondary small">Head of Operations & Client Relationships • SLNS Granite</span>
             </div>
           </div>
@@ -145,32 +145,32 @@
       </div>
 
       <div class="col-lg-6">
-        <div class="p-4 bg-surface border border-dark rounded">
-          <h4 class="text-white mb-3">Business Information Summary</h4>
+        <div class="p-4 bg-surface border border-dark rounded shadow-sm">
+          <h4 class="mb-3" style="color: var(--text-heading);">Business Information Summary</h4>
           <ul class="list-unstyled text-secondary small mb-0">
             <li class="py-2 border-bottom border-dark d-flex justify-content-between">
               <span>Business Entity:</span>
-              <strong class="text-white">{{ BUSINESS.NAME }}</strong>
+              <strong class="text-dark">{{ BUSINESS.NAME }}</strong>
             </li>
             <li class="py-2 border-bottom border-dark d-flex justify-content-between">
               <span>Proprietor / Owner:</span>
-              <strong class="text-white">{{ BUSINESS.OWNER }}</strong>
+              <strong class="text-dark">{{ BUSINESS.OWNER }}</strong>
             </li>
             <li class="py-2 border-bottom border-dark d-flex justify-content-between">
               <span>Core Business:</span>
-              <strong class="text-white">Granite Manufacturing & Supply</strong>
+              <strong class="text-dark">Granite Manufacturing & Supply</strong>
             </li>
             <li class="py-2 border-bottom border-dark d-flex justify-content-between">
               <span>Headquarters:</span>
-              <strong class="text-white">{{ BUSINESS.LOCATION }}</strong>
+              <strong class="text-dark">{{ BUSINESS.LOCATION }}</strong>
             </li>
             <li class="py-2 border-bottom border-dark d-flex justify-content-between">
               <span>Contact Number:</span>
-              <strong class="text-warning">{{ BUSINESS.PHONE }}</strong>
+              <strong class="text-primary">{{ BUSINESS.PHONE }}</strong>
             </li>
             <li class="py-2 d-flex justify-content-between">
               <span>Official Email:</span>
-              <strong class="text-white">{{ BUSINESS.EMAIL }}</strong>
+              <strong class="text-dark">{{ BUSINESS.EMAIL }}</strong>
             </li>
           </ul>
         </div>

@@ -109,10 +109,10 @@
 
 <!-- Demonstration Content Notice Banner -->
 <div class="container mt-4">
-  <div class="p-3 bg-surface border border-secondary rounded d-flex align-items-center gap-3">
-    <i class="bi bi-info-circle-fill text-warning fs-3 flex-shrink-0"></i>
+  <div class="p-3 bg-surface border border-subtle rounded d-flex align-items-center gap-3 shadow-sm">
+    <i class="bi bi-info-circle-fill text-primary fs-3 flex-shrink-0"></i>
     <div class="small text-secondary">
-      <strong class="text-white">Demonstration Catalogue Notice:</strong> The stone varieties, technical dimensions, and finishes presented below demonstrate standard granite families manufactured and supplied by SLNS Granite. Real batch lots, block sizes, and live square footage availability fluctuate; please contact <strong>M. OBanna</strong> directly at <strong>+91 9959247718</strong> for current inventory and factory prices.
+      <strong style="color: var(--text-heading);">Demonstration Catalogue Notice:</strong> The stone varieties, technical dimensions, and finishes presented below demonstrate standard granite families manufactured and supplied by SLNS Granite. Real batch lots, block sizes, and live square footage availability fluctuate; please contact <strong>M. OBanna</strong> directly at <strong>+91 9959247718</strong> for current inventory and factory prices.
     </div>
   </div>
 </div>
@@ -188,21 +188,21 @@
       <ul class="pagination justify-content-center">
         {% if page_obj.has_previous %}
         <li class="page-item">
-          <a class="page-link bg-card border-dark text-white" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">&laquo; Previous</a>
+          <a class="page-link bg-surface border-subtle text-dark" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">&laquo; Previous</a>
         </li>
         {% endif %}
 
         {% for num in page_obj.paginator.page_range %}
           {% if page_obj.number == num %}
-          <li class="page-item active"><span class="page-link bg-warning border-warning text-dark fw-bold">{{ num }}</span></li>
+          <li class="page-item active"><span class="page-link bg-primary border-primary text-white fw-bold">{{ num }}</span></li>
           {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-          <li class="page-item"><a class="page-link bg-card border-dark text-white" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">{{ num }}</a></li>
+          <li class="page-item"><a class="page-link bg-surface border-subtle text-dark" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">{{ num }}</a></li>
           {% endif %}
         {% endfor %}
 
         {% if page_obj.has_next %}
         <li class="page-item">
-          <a class="page-link bg-card border-dark text-white" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">Next &raquo;</a>
+          <a class="page-link bg-surface border-subtle text-dark" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category_slug %}&category={{ selected_category_slug }}{% endif %}{% if finish_filter %}&finish={{ finish_filter }}{% endif %}{% if thickness_filter %}&thickness={{ thickness_filter }}{% endif %}">Next &raquo;</a>
         </li>
         {% endif %}
       </ul>
@@ -210,9 +210,9 @@
     {% endif %}
 
     {% else %}
-    <div class="text-center py-5 bg-card border border-dark rounded">
-      <i class="bi bi-search fs-1 text-warning mb-3 d-block"></i>
-      <h3 class="text-white">No granite varieties matched your filter.</h3>
+    <div class="text-center py-5 bg-card border border-subtle rounded shadow-sm">
+      <i class="bi bi-search fs-1 text-primary mb-3 d-block"></i>
+      <h3 style="color: var(--text-heading);">No granite varieties matched your filter.</h3>
       <p class="text-secondary mb-4">Try clearing your search query or selecting a different category.</p>
       <a href="{% url 'products:catalogue' %}" class="btn btn-outline-gold">View All Products</a>
     </div>

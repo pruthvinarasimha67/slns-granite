@@ -93,37 +93,37 @@
         {% endif %}
 
         <!-- Specifications Table -->
-        <h4 class="heading-architectural text-white mb-3" style="font-size:1.15rem;">Technical Specifications</h4>
+        <h4 class="heading-architectural text-heading mb-3" style="font-size:1.15rem;">Technical Specifications</h4>
         <div class="table-responsive mb-4">
-          <table class="table table-dark table-striped table-bordered border-dark" style="--bs-table-bg: var(--bg-card);">
+          <table class="table table-striped table-bordered" style="background: #ffffff; border-color: var(--border-subtle);">
             <tbody>
               <tr>
-                <th scope="row" class="text-secondary w-35" style="width: 35%;">Stone Family</th>
-                <td class="text-white fw-semibold">{{ product.category.name }}</td>
+                <th scope="row" class="text-secondary" style="width: 35%;">Stone Family</th>
+                <td class="text-dark fw-semibold">{{ product.category.name }}</td>
               </tr>
               <tr>
                 <th scope="row" class="text-secondary">Colour Profile</th>
-                <td class="text-white">{{ product.colour }}</td>
+                <td class="text-dark">{{ product.colour }}</td>
               </tr>
               <tr>
                 <th scope="row" class="text-secondary">Available Finishes</th>
-                <td class="text-white">{{ product.finish }}</td>
+                <td class="text-dark">{{ product.finish }}</td>
               </tr>
               <tr>
                 <th scope="row" class="text-secondary">Thicknesses</th>
-                <td class="text-white">{{ product.thickness }}</td>
+                <td class="text-dark">{{ product.thickness }}</td>
               </tr>
               <tr>
                 <th scope="row" class="text-secondary">Standard Dimensions</th>
-                <td class="text-white">{{ product.available_dimensions }}</td>
+                <td class="text-dark">{{ product.available_dimensions }}</td>
               </tr>
               <tr>
                 <th scope="row" class="text-secondary">Pricing</th>
-                <td class="text-warning fw-bold">{{ product.price_display }}</td>
+                <td class="text-primary fw-bold">{{ product.price_display }}</td>
               </tr>
               <tr>
                 <th scope="row" class="text-secondary">Supply Status</th>
-                <td class="text-white">{{ product.get_availability_status_display }}</td>
+                <td class="text-dark">{{ product.get_availability_status_display }}</td>
               </tr>
             </tbody>
           </table>
@@ -132,8 +132,8 @@
         <!-- Embedded Request Form for this specific product -->
         <div class="form-card-dark mt-4">
           <div class="d-flex align-items-center justify-content-between mb-3">
-            <h4 class="heading-architectural text-white mb-0" style="font-size: 1.15rem;">Request Quote for {{ product.name }}</h4>
-            <span class="badge bg-warning text-dark">Fast Response</span>
+            <h4 class="heading-architectural mb-0" style="font-size: 1.15rem; color: var(--text-heading);">Request Quote for {{ product.name }}</h4>
+            <span class="badge bg-primary text-white">Direct Lead</span>
           </div>
           <p class="text-secondary small mb-4">
             Enter your required square footage or slab dimensions below. Our sales team in Anantapur will send you an itemized quotation.
