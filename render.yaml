@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: slns-granite
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn slns_granite_project.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: BUSINESS_NAME
+        value: "SLNS GRANITE"
+      - key: BUSINESS_TAGLINE
+        value: "Built From Stone. Made To Last."
+      - key: BUSINESS_OWNER
+        value: "M. OBanna"
+      - key: BUSINESS_PHONE
+        value: "+91 9959247718"
+      - key: BUSINESS_EMAIL
+        value: "obannaatp@gmail.com"
+      - key: BUSINESS_LOCATION
+        value: "Anantapur, Andhra Pradesh, India"
+      - key: BUSINESS_WHATSAPP
+        value: "919959247718"
