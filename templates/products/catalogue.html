@@ -5,40 +5,45 @@
 
 {% block content %}
 
-<!-- Header Banner -->
-<section class="section-wrapper-sm bg-darkest border-bottom border-dark">
-  <div class="container">
-    <nav aria-label="breadcrumb">
+<!-- Header Banner (Powder Blue Sky Gradient + Wave) -->
+<section class="inner-hero-powder">
+  <div class="container position-relative pb-2">
+    <nav aria-label="breadcrumb" class="breadcrumb-powder">
       <ol class="breadcrumb mb-2">
         <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
-        <li class="breadcrumb-item active text-warning" aria-current="page">Products Catalogue</li>
+        <li class="breadcrumb-item active" aria-current="page">Products Catalogue</li>
       </ol>
     </nav>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
       <div>
-        <span class="section-label">Natural Stone Collections</span>
+        <span class="badge bg-white text-primary mb-2 px-3 py-1 fw-bold text-uppercase" style="border-radius: 50px;">Natural Stone Collections</span>
         <h1 class="heading-architectural text-white mb-2">Granite Product Catalogue</h1>
-        <p class="text-secondary mb-0">
+        <p class="mb-0" style="color: #e0f2fe;">
           Showing <strong>{{ total_products }}</strong> stone varieties in cut gangsaw slabs, cutter slabs, and custom tiles.
         </p>
       </div>
       <div class="mt-3 mt-md-0">
-        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">
+        <button class="btn btn-pill-white" data-bs-toggle="modal" data-bs-target="#quoteModal">
           <i class="bi bi-chat-square-quote"></i> Bulk Order Enquiry
         </button>
       </div>
     </div>
   </div>
+  <div class="hero-wave-container" style="margin-top: 1.5rem;">
+    <svg class="hero-wave-svg" style="height: 50px;" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,45 C320,10 640,80 960,35 C1200,10 1360,40 1440,50 L1440,120 L0,120 Z" fill="var(--bg-powder-canvas)"/>
+    </svg>
+  </div>
 </section>
 
 <!-- Filter & Search Bar Strip -->
-<section class="bg-surface py-3 border-bottom border-dark">
+<section class="bg-surface py-3 border-bottom border-subtle">
   <div class="container">
     <form method="GET" action="{% url 'products:catalogue' %}" class="row g-2 align-items-center">
       <!-- Search Input -->
       <div class="col-lg-4 col-md-5">
         <div class="input-group">
-          <span class="input-group-text bg-card border-light text-secondary"><i class="bi bi-search"></i></span>
+          <span class="input-group-text bg-surface border-subtle text-secondary"><i class="bi bi-search"></i></span>
           <input type="text" name="q" value="{{ query }}" class="form-control form-control-dark" placeholder="Search by name, colour, finish...">
         </div>
       </div>
@@ -92,7 +97,7 @@
 </section>
 
 <!-- Category Pills Navigation -->
-<section class="bg-primary py-3 border-bottom border-dark">
+<section class="bg-primary py-3 border-bottom border-subtle">
   <div class="container">
     <div class="d-flex flex-wrap gap-2">
       <a href="{% url 'products:catalogue' %}" class="filter-btn {% if not selected_category_slug %}active{% endif %}">
@@ -100,7 +105,7 @@
       </a>
       {% for cat in categories %}
       <a href="{% url 'products:catalogue' %}?category={{ cat.slug }}" class="filter-btn {% if selected_category_slug == cat.slug %}active{% endif %}">
-        {{ cat.name }} <span class="badge bg-dark ms-1 text-secondary">{{ cat.products.count }}</span>
+        {{ cat.name }} <span class="badge bg-white text-primary border border-subtle ms-1">{{ cat.products.count }}</span>
       </a>
       {% endfor %}
     </div>

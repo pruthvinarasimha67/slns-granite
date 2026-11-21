@@ -1,27 +1,40 @@
 {% extends "base.html" %}
 
-{% block title %}{{ product.name }} — Granite Specifications | SLNS GRANITE{% endblock %}
-{% block meta_description %}{{ product.name }}: {{ product.colour }}. Finishes: {{ product.finish }}. Available in {{ product.thickness }} thickness from SLNS Granite, Anantapur.{% endblock %}
+{% block title %}{{ product.name }} — Granite Specifications & Slabs | SLNS GRANITE{% endblock %}
+{% block meta_description %}{{ product.name }}: {{ product.colour }}. Finishes: {{ product.finish }}. Calibrated {{ product.thickness }} thickness from SLNS Granite manufacturing facility in Anantapur, Andhra Pradesh.{% endblock %}
 
 {% block content %}
 
-<!-- Breadcrumb Strip -->
-<section class="section-wrapper-sm bg-darkest border-bottom border-dark">
-  <div class="container">
-    <nav aria-label="breadcrumb">
+<!-- Header Banner (Powder Blue Sky Gradient + Wave) -->
+<section class="inner-hero-powder">
+  <div class="container position-relative pb-2">
+    <nav aria-label="breadcrumb" class="breadcrumb-powder">
       <ol class="breadcrumb mb-2">
         <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
         <li class="breadcrumb-item"><a href="{% url 'products:catalogue' %}">Products</a></li>
         <li class="breadcrumb-item"><a href="{% url 'products:catalogue' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
-        <li class="breadcrumb-item active text-warning" aria-current="page">{{ product.name }}</li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
       </ol>
     </nav>
-    <div class="d-flex flex-wrap justify-content-between align-items-center">
-      <h1 class="heading-architectural text-white mb-0">{{ product.name }}</h1>
-      <span class="stone-badge position-static mt-2 mt-md-0 fs-6 px-3 py-2">
-        <i class="bi bi-circle-fill me-1 text-success" style="font-size:0.6rem;"></i> {{ product.get_availability_status_display }}
-      </span>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+      <div>
+        <span class="badge bg-white text-primary mb-2 px-3 py-1 fw-bold text-uppercase" style="border-radius: 50px;">{{ product.category.name }}</span>
+        <h1 class="heading-architectural text-white mb-2">{{ product.name }}</h1>
+        <p class="mb-0" style="color: #e0f2fe; max-width: 780px;">
+          Natural architectural stone calibrated for high-density structural endurance, compressive strength, and bespoke cut-to-size applications.
+        </p>
+      </div>
+      <div class="mt-3 mt-md-0 d-flex gap-2 align-items-center">
+        <span class="badge bg-white text-dark border border-subtle fs-6 px-3 py-2 rounded-pill shadow-sm">
+          <i class="bi bi-circle-fill me-1 text-success" style="font-size:0.6rem;"></i> {{ product.get_availability_status_display }}
+        </span>
+      </div>
     </div>
+  </div>
+  <div class="hero-wave-container" style="margin-top: 1.5rem;">
+    <svg class="hero-wave-svg" style="height: 50px;" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,45 C320,10 640,80 960,35 C1200,10 1360,40 1440,50 L1440,120 L0,120 Z" fill="var(--bg-powder-canvas)"/>
+    </svg>
   </div>
 </section>
 
@@ -33,24 +46,24 @@
       <div class="col-lg-6">
         <div class="position-sticky" style="top: 100px;">
           <!-- Primary Image Card -->
-          <div class="p-2 bg-surface border border-dark rounded mb-3">
-            <div class="gallery-card" data-lightbox-src="{% if product.image %}{{ product.image.url }}{% else %}/static/images/banner_granite_bg.jpg{% endif %}" data-lightbox-caption="{{ product.name }} — Slab Specimen" style="aspect-ratio: 4 / 3; cursor: zoom-in;">
+          <div class="p-2 bg-surface border border-subtle rounded-3 mb-3 shadow-sm">
+            <div class="gallery-card rounded-2 overflow-hidden" data-lightbox-src="{% if product.image %}{{ product.image.url }}{% else %}/static/images/banner_granite_bg.jpg{% endif %}" data-lightbox-caption="{{ product.name }} — Slab Specimen" style="aspect-ratio: 4 / 3; cursor: zoom-in;">
               {% if product.image %}
               <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-100 h-100" style="object-fit: cover;">
               {% else %}
               <img src="/static/images/banner_granite_bg.jpg" alt="{{ product.name }}" class="w-100 h-100" style="object-fit: cover;">
               {% endif %}
               <div class="gallery-overlay">
-                <span class="text-white small"><i class="bi bi-zoom-in"></i> Click to Zoom High-Res Slab Texture</span>
+                <span class="text-white small fw-semibold"><i class="bi bi-zoom-in me-1"></i> Click to Zoom High-Res Stone Grain</span>
               </div>
             </div>
           </div>
 
           <!-- Secondary Image or Slab Inspection Details -->
           {% if product.additional_image %}
-          <div class="row g-2">
+          <div class="row g-2 mb-3">
             <div class="col-6">
-              <div class="gallery-card" data-lightbox-src="{{ product.additional_image.url }}" data-lightbox-caption="{{ product.name }} — Close-up Grain Texture" style="aspect-ratio: 16 / 9;">
+              <div class="gallery-card rounded-2 overflow-hidden shadow-sm border border-subtle" data-lightbox-src="{{ product.additional_image.url }}" data-lightbox-caption="{{ product.name }} — Close-up Grain Texture" style="aspect-ratio: 16 / 9;">
                 <img src="{{ product.additional_image.url }}" alt="{{ product.name }} Close-up" class="w-100 h-100" style="object-fit: cover;">
               </div>
             </div>
@@ -58,17 +71,17 @@
           {% endif %}
 
           <!-- Direct Inquiries Quick Box -->
-          <div class="p-4 bg-card border border-dark rounded mt-4">
-            <h5 class="text-white mb-2">Speak Directly With M. OBanna</h5>
+          <div class="p-4 bg-surface border border-subtle rounded-3 mt-4 shadow-sm">
+            <h5 class="mb-2" style="color: var(--text-heading);">Direct Technical Inquiries</h5>
             <p class="text-secondary small mb-3">
-              Need custom slab thickness, gangsaw lot booking, or transport delivery to Bengaluru, AP, or neighboring regions?
+              Need custom slab thickness (18mm, 20mm, 30mm), gangsaw lot booking, edge beveling, or regional dispatch to Bengaluru, AP, or neighboring regions?
             </p>
             <div class="d-grid gap-2">
-              <a href="{{ product_whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp-direct">
-                <i class="bi bi-whatsapp"></i> Inquire on WhatsApp About This Stone
+              <a href="{{ product_whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-pill-whatsapp justify-content-center">
+                <i class="bi bi-whatsapp me-1"></i> WhatsApp Inquire About This Stone
               </a>
-              <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-stone">
-                <i class="bi bi-telephone-fill"></i> Direct Call: {{ BUSINESS.PHONE }}
+              <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-stone text-center">
+                <i class="bi bi-telephone-fill me-1 text-primary"></i> Direct Call: {{ BUSINESS.PHONE }}
               </a>
             </div>
           </div>
@@ -79,64 +92,64 @@
       <div class="col-lg-6">
         <div class="mb-4">
           <span class="section-label">{{ product.category.name }}</span>
-          <h2 class="text-white mb-3">{{ product.name }}</h2>
+          <h2 class="heading-architectural mb-2" style="color: var(--text-heading);">{{ product.name }}</h2>
           <p class="text-secondary lead fs-6">
             {{ product.description }}
           </p>
         </div>
 
         {% if product.is_demonstration %}
-        <div class="alert alert-dark border-secondary p-3 mb-4 small text-secondary">
-          <strong class="text-warning"><i class="bi bi-info-circle-fill"></i> Demonstration Specification:</strong>
-          This entry demonstrates stone characteristics, cutting sizes, and finishes processed at SLNS Granite. Real batch lots vary; contact us for live stone selection.
+        <div class="alert alert-info border-subtle p-3 mb-4 small">
+          <strong class="text-dark"><i class="bi bi-info-circle-fill text-primary me-1"></i> Demonstration Specification:</strong>
+          This entry illustrates stone characteristics, standard dimensions, and available surface textures processed at SLNS Granite. For current quarry lot availability and live slab photos, contact <strong>M. OBanna</strong>.
         </div>
         {% endif %}
 
         <!-- Specifications Table -->
-        <h4 class="heading-architectural text-heading mb-3" style="font-size:1.15rem;">Technical Specifications</h4>
-        <div class="table-responsive mb-4">
-          <table class="table table-striped table-bordered" style="background: #ffffff; border-color: var(--border-subtle);">
+        <h4 class="heading-architectural mb-3" style="font-size:1.15rem; color: var(--text-heading);">Petrological & Dimensional Specifications</h4>
+        <div class="table-responsive mb-4 rounded-3 overflow-hidden shadow-sm border border-subtle">
+          <table class="table table-striped mb-0" style="background: #ffffff;">
             <tbody>
               <tr>
-                <th scope="row" class="text-secondary" style="width: 35%;">Stone Family</th>
+                <th scope="row" class="text-secondary ps-3" style="width: 38%;">Stone Variety</th>
                 <td class="text-dark fw-semibold">{{ product.category.name }}</td>
               </tr>
               <tr>
-                <th scope="row" class="text-secondary">Colour Profile</th>
+                <th scope="row" class="text-secondary ps-3">Colour Profile</th>
                 <td class="text-dark">{{ product.colour }}</td>
               </tr>
               <tr>
-                <th scope="row" class="text-secondary">Available Finishes</th>
+                <th scope="row" class="text-secondary ps-3">Available Finishes</th>
                 <td class="text-dark">{{ product.finish }}</td>
               </tr>
               <tr>
-                <th scope="row" class="text-secondary">Thicknesses</th>
+                <th scope="row" class="text-secondary ps-3">Calibrated Thickness</th>
                 <td class="text-dark">{{ product.thickness }}</td>
               </tr>
               <tr>
-                <th scope="row" class="text-secondary">Standard Dimensions</th>
+                <th scope="row" class="text-secondary ps-3">Standard Slab Dimensions</th>
                 <td class="text-dark">{{ product.available_dimensions }}</td>
               </tr>
               <tr>
-                <th scope="row" class="text-secondary">Pricing</th>
+                <th scope="row" class="text-secondary ps-3">Commercial Rate</th>
                 <td class="text-primary fw-bold">{{ product.price_display }}</td>
               </tr>
               <tr>
-                <th scope="row" class="text-secondary">Supply Status</th>
-                <td class="text-dark">{{ product.get_availability_status_display }}</td>
+                <th scope="row" class="text-secondary ps-3">Availability Status</th>
+                <td class="text-dark"><span class="badge bg-success-subtle text-success border border-success-subtle">{{ product.get_availability_status_display }}</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <!-- Embedded Request Form for this specific product -->
-        <div class="form-card-dark mt-4">
+        <div class="form-card-dark bg-surface shadow-sm border border-subtle mt-4">
           <div class="d-flex align-items-center justify-content-between mb-3">
-            <h4 class="heading-architectural mb-0" style="font-size: 1.15rem; color: var(--text-heading);">Request Quote for {{ product.name }}</h4>
-            <span class="badge bg-primary text-white">Direct Lead</span>
+            <h4 class="heading-architectural mb-0" style="font-size: 1.15rem; color: var(--text-heading);">Request Quotation for {{ product.name }}</h4>
+            <span class="badge bg-primary text-white px-3 py-2 rounded-pill">Direct Quotation</span>
           </div>
           <p class="text-secondary small mb-4">
-            Enter your required square footage or slab dimensions below. Our sales team in Anantapur will send you an itemized quotation.
+            Provide your required square footage or slab specifications below. Our Anantapur facility will issue an itemized commercial quotation.
           </p>
 
           <form action="{% url 'enquiries:submit' %}" method="POST" class="ajax-enquiry-form">
@@ -147,7 +160,7 @@
 
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label-dark">Your Name *</label>
+                <label class="form-label-dark">Customer Name *</label>
                 {{ enquiry_form.name }}
               </div>
               <div class="col-md-6">
@@ -159,21 +172,21 @@
                 {{ enquiry_form.email }}
               </div>
               <div class="col-md-6">
-                <label class="form-label-dark">Quantity / Area (Sq. Ft.)</label>
+                <label class="form-label-dark">Required Area (Sq. Ft.)</label>
                 {{ enquiry_form.quantity }}
               </div>
               <div class="col-md-12">
-                <label class="form-label-dark">Specific Requirements (Finish, Thickness, Destination) *</label>
+                <label class="form-label-dark">Project Specifications (Required Finish, Thickness, Destination) *</label>
                 {{ enquiry_form.message }}
               </div>
               <div class="col-12 mt-3">
                 <button type="submit" class="btn btn-gold w-100 py-3">
-                  <i class="bi bi-file-earmark-text-fill"></i> Get Itemized Quotation
+                  <i class="bi bi-file-earmark-text-fill me-1"></i> Submit Quotation Request
                 </button>
               </div>
             </div>
 
-            <div class="form-status-alert d-none"></div>
+            <div class="form-status-alert d-none mt-3"></div>
           </form>
         </div>
       </div>
@@ -181,11 +194,11 @@
 
     <!-- Related Granite Products -->
     {% if related_products %}
-    <div class="mt-5 pt-5 border-top border-dark">
+    <div class="mt-5 pt-5 border-top border-subtle">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
           <span class="section-label">Similar Stone Options</span>
-          <h3 class="heading-architectural text-white mb-0">More From {{ product.category.name }}</h3>
+          <h3 class="heading-architectural mb-0" style="color: var(--text-heading);">More From {{ product.category.name }}</h3>
         </div>
         <a href="{% url 'products:catalogue' %}?category={{ product.category.slug }}" class="btn btn-outline-gold btn-sm">
           View Category
@@ -208,7 +221,7 @@
               </h5>
               <div class="small text-secondary mb-2">{{ rel.colour }}</div>
               <a href="{{ rel.get_absolute_url }}" class="btn btn-outline-stone btn-sm w-100">
-                View Stone
+                View Specifications
               </a>
             </div>
           </div>

@@ -175,4 +175,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // 6. Scroll to top button (powderbluesoft.com style)
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
 });

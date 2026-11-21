@@ -1,42 +1,47 @@
 {% extends "base.html" %}
 
-{% block title %}Manufacturing Process & Stone Processing — SLNS GRANITE{% endblock %}
-{% block meta_description %}Explore SLNS Granite's manufacturing workflow in Anantapur: stone block cutting, multi-head surface polishing, custom sizing, quality inspection, and export-grade timber crating.{% endblock %}
+{% block title %}Manufacturing Process & Stone Engineering — SLNS GRANITE | Anantapur, AP{% endblock %}
+{% block meta_description %}Explore SLNS Granite's 6-stage industrial stone manufacturing cycle in Anantapur: petrological block selection, diamond gangsaw slicing, surface calibration, custom finishing, and reinforced timber crating.{% endblock %}
 
 {% block content %}
 
-<!-- Hero Banner -->
-<section class="section-wrapper-sm bg-darkest border-bottom border-dark">
-  <div class="container">
-    <nav aria-label="breadcrumb">
+<!-- Header Banner (Powder Blue Sky Gradient + Wave) -->
+<section class="inner-hero-powder">
+  <div class="container position-relative pb-2">
+    <nav aria-label="breadcrumb" class="breadcrumb-powder">
       <ol class="breadcrumb mb-2">
         <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
-        <li class="breadcrumb-item active text-warning" aria-current="page">Manufacturing</li>
+        <li class="breadcrumb-item active" aria-current="page">Manufacturing Process</li>
       </ol>
     </nav>
-    <div class="row align-items-center">
-      <div class="col-lg-8">
-        <span class="section-label">Industrial Processing Standards</span>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+      <div>
+        <span class="badge bg-white text-primary mb-2 px-3 py-1 fw-bold text-uppercase" style="border-radius: 50px;">Industrial Stone Engineering</span>
         <h1 class="heading-architectural text-white mb-2">Granite Manufacturing & Processing</h1>
-        <p class="section-lead mb-0">
-          Transforming raw quarried natural granite blocks into calibrated, architectural-grade slabs and tiles through systematic slicing, precision surface calibration, and rigorous quality inspection.
+        <p class="mb-0" style="color: #e0f2fe; max-width: 780px;">
+          Calibrated processing of raw quarried natural granite into structural gangsaw slabs, precision cut-to-size dimensions, and architectural surface treatments engineered for lasting performance.
         </p>
       </div>
-      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">
-          <i class="bi bi-gear-wide-connected"></i> Custom Cut Inquiry
+      <div class="mt-3 mt-md-0">
+        <button class="btn btn-pill-white" data-bs-toggle="modal" data-bs-target="#quoteModal">
+          <i class="bi bi-file-earmark-text"></i> Technical Supply Inquiry
         </button>
       </div>
     </div>
   </div>
+  <div class="hero-wave-container" style="margin-top: 1.5rem;">
+    <svg class="hero-wave-svg" style="height: 50px;" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,45 C320,10 640,80 960,35 C1200,10 1360,40 1440,50 L1440,120 L0,120 Z" fill="var(--bg-powder-canvas)"/>
+    </svg>
+  </div>
 </section>
 
-<!-- Owner-Confirmed Facilities Notice -->
-<div class="container mt-4">
-  <div class="p-3 bg-surface border border-secondary rounded d-flex align-items-center gap-3">
-    <i class="bi bi-shield-check text-warning fs-3 flex-shrink-0"></i>
+<!-- Operational Protocol & Standards Notice -->
+<div class="container my-4">
+  <div class="p-3 bg-surface border border-subtle rounded-3 shadow-sm d-flex align-items-center gap-3">
+    <i class="bi bi-shield-check text-primary fs-3 flex-shrink-0"></i>
     <div class="small text-secondary">
-      <strong class="text-white">Facility Operational Note:</strong> The processing stages detailed below describe standard industrial stone cutting, calibration, and packing procedures utilized by <strong>SLNS Granite</strong>. For specific custom machinery specifications, bridge-saw tolerances, or large commercial project capabilities, please consult business owner <strong>M. OBanna</strong> directly.
+      <strong class="text-dark">Operational Protocol Notice:</strong> The manufacturing stages detailed below outline standard industrial natural stone sawing, thickness calibration, surface treatment, and transit crating protocols practiced by <strong>SLNS Granite</strong>. For custom dimensional tolerances, bridge-cutting project specs, or volume commercial orders, please consult business owner <strong>M. OBanna</strong> directly.
     </div>
   </div>
 </div>
@@ -45,27 +50,27 @@
 <section class="section-wrapper bg-primary">
   <div class="container">
     <div class="text-center max-w-700 mx-auto mb-5">
-      <span class="section-label">Step-by-Step Production</span>
-      <h2 class="section-title">The Granite Manufacturing Cycle</h2>
+      <span class="section-label">Systematic Production Workflow</span>
+      <h2 class="section-title">The 6-Stage Stone Manufacturing Cycle</h2>
       <p class="section-lead mx-auto">
-        From raw quarry boulder to crated transit, each phase is handled with structural precision.
+        From raw geological block procurement to palletized dispatch, every stage follows strict mechanical tolerances and visual screening.
       </p>
     </div>
 
     <div class="row g-4">
       {% for step in steps %}
       <div class="col-lg-4 col-md-6">
-        <div class="process-step-card d-flex flex-column">
+        <div class="process-step-card d-flex flex-column h-100">
           <div class="d-flex justify-content-between align-items-start mb-2">
             <div class="step-number-badge">0{{ step.step_number }}</div>
-            <span class="badge bg-dark border border-secondary text-warning">Stage {{ step.step_number }}</span>
+            <span class="badge bg-white text-primary border border-primary px-3 py-1 rounded-pill fw-bold">Stage {{ step.step_number }}</span>
           </div>
           <h4 class="step-title">{{ step.title }}</h4>
           <div class="step-subtitle">{{ step.subtitle }}</div>
           <p class="step-desc flex-grow-1">{{ step.description }}</p>
 
-          <div class="pt-3 border-top border-dark mt-auto">
-            <span class="text-white small fw-bold d-block mb-2">Key Quality Standards:</span>
+          <div class="pt-3 border-top border-light mt-auto">
+            <span class="text-dark small fw-bold d-block mb-2">Quality & Tolerance Standards:</span>
             <ul class="step-points">
               {% for pt in step.get_points_list %}
               <li>{{ pt }}</li>
@@ -80,14 +85,14 @@
 </section>
 
 <!-- Surface Finishing Capabilities Deep Dive -->
-<section class="section-wrapper bg-surface border-top border-bottom border-dark">
+<section class="section-wrapper bg-surface border-top border-bottom border-subtle">
   <div class="container">
     <div class="row align-items-center mb-5">
       <div class="col-lg-8">
-        <span class="section-label">Surface Treatments</span>
-        <h2 class="section-title">Architectural Finishing Capabilities</h2>
-        <p class="section-lead">
-          Different applications demand distinct surface textures. We provide a full range of tactile and reflective treatments.
+        <span class="section-label">Architectural Treatments</span>
+        <h2 class="section-title">Surface Finishing & Texture Capabilities</h2>
+        <p class="section-lead mb-0">
+          Different commercial and residential spaces require distinct tactile responses, slip ratings, and light reflection. We deliver calibrated finishes engineered for interior luxury and heavy outdoor endurance.
         </p>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
@@ -100,17 +105,17 @@
     <div class="row g-4">
       {% for finish in finishes %}
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100 shadow-sm">
+        <div class="p-4 bg-card border border-subtle rounded-3 h-100 shadow-sm">
           <div class="d-flex align-items-center gap-2 mb-2">
-            <i class="bi bi-patch-check-fill text-primary"></i>
+            <i class="bi bi-patch-check-fill text-primary fs-5"></i>
             <h4 class="mb-0 fs-5" style="color: var(--text-heading);">{{ finish.name }}</h4>
           </div>
           <p class="text-secondary small mb-3">
             {{ finish.description }}
           </p>
-          <div class="p-2 bg-surface border border-dark rounded small">
-            <span class="text-primary fw-semibold">Recommended Applications:</span>
-            <span class="d-block mt-1 fw-medium" style="color: var(--text-heading);">{{ finish.ideal_for }}</span>
+          <div class="p-3 bg-surface border border-subtle rounded-2 small">
+            <span class="text-primary fw-semibold d-block mb-1">Recommended Applications:</span>
+            <span class="fw-medium text-dark">{{ finish.ideal_for }}</span>
           </div>
         </div>
       </div>
@@ -120,40 +125,40 @@
 </section>
 
 <!-- Quality Inspection & Packaging Standards -->
-<section class="section-wrapper bg-darkest">
+<section class="section-wrapper bg-primary">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6">
-        <span class="section-label">Zero-Compromise Standards</span>
-        <h2 class="section-title">Quality Assurance & Transit Safety</h2>
+        <span class="section-label">Rigorous Quality Protocol</span>
+        <h2 class="section-title">Dimensional Assurance & Transit Protection</h2>
         <p class="section-lead mb-4">
-          Natural stone handling requires disciplined logistics to preserve mirror finishes and prevent edge chipping during road freight.
+          Natural stone handling demands disciplined industrial crating to preserve mirror-polished faces and prevent edge fracturing during regional logistics.
         </p>
 
         <div class="mb-4">
-          <h5 style="color: var(--text-heading);"><i class="bi bi-check2-square text-primary me-2"></i> Thickness & Squareness Tolerances</h5>
+          <h5 style="color: var(--text-heading);"><i class="bi bi-check2-square text-primary me-2"></i> Calibrated Thickness Tolerances</h5>
           <p class="text-secondary small ps-4">
-            All gangsaw slabs undergo diagonal and cross-point thickness measurements to ensure consistency across the slab face.
+            Gangsaw slabs undergo multi-point caliper measurements to guarantee uniform 18mm, 20mm, or 30mm thickness across the entire slab surface, facilitating level dry-lays on site.
           </p>
         </div>
 
         <div class="mb-4">
-          <h5 style="color: var(--text-heading);"><i class="bi bi-check2-square text-primary me-2"></i> Surface Polish Gloss Meter Reading</h5>
+          <h5 style="color: var(--text-heading);"><i class="bi bi-check2-square text-primary me-2"></i> Uniform Specular Gloss Verification</h5>
           <p class="text-secondary small ps-4">
-            Polished granite slabs are verified for uniform light reflectivity, eliminating cloudy spots or abrasive marks.
+            Polished granite surfaces are inspected for consistent gloss reflectivity, eliminating haze, swirl abrasions, or resin discoloration across the slab sheet.
           </p>
         </div>
 
         <div class="mb-4">
-          <h5 style="color: var(--text-heading);"><i class="bi bi-check2-square text-primary me-2"></i> Reinforced Wooden Crates</h5>
+          <h5 style="color: var(--text-heading);"><i class="bi bi-check2-square text-primary me-2"></i> Heavy-Duty Timber Pallet Crating</h5>
           <p class="text-secondary small ps-4">
-            Slabs are packaged with foam cushioning and high-tensile steel banding, configured for easy crane or forklift handling.
+            Slabs are packaged with high-density foam separators, water-resistant film wrapping, and steel banding, engineered for secure forklift and gantry crane loading.
           </p>
         </div>
 
         <div class="d-flex gap-3 mt-4">
           <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#quoteModal">
-            Inquire About Factory Supply
+            Request Custom Cut Quotation
           </button>
           <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-stone">
             <i class="bi bi-telephone"></i> Call M. OBanna
@@ -162,7 +167,7 @@
       </div>
 
       <div class="col-lg-6">
-        <div class="p-2 bg-surface border border-dark rounded">
+        <div class="p-2 bg-surface border border-subtle rounded-3 shadow-sm">
           <img src="/static/images/banner_granite_bg.jpg" alt="SLNS Granite Packaging" class="img-fluid rounded w-100" style="object-fit:cover; max-height: 480px;">
         </div>
       </div>

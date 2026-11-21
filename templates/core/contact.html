@@ -1,33 +1,38 @@
 {% extends "base.html" %}
 
-{% block title %}Contact Us & Granite Enquiries — SLNS GRANITE | Anantapur{% endblock %}
+{% block title %}Contact Us & Granite Enquiries — SLNS GRANITE | Anantapur, AP{% endblock %}
 {% block meta_description %}Contact M. OBanna at SLNS GRANITE in Anantapur, Andhra Pradesh for natural stone pricing, slab inventory, and custom cut orders. Call or WhatsApp +91 9959247718.{% endblock %}
 
 {% block content %}
 
-<!-- Header Banner -->
-<section class="section-wrapper-sm bg-darkest border-bottom border-dark">
-  <div class="container">
-    <nav aria-label="breadcrumb">
+<!-- Header Banner (Powder Blue Sky Gradient + Wave) -->
+<section class="inner-hero-powder">
+  <div class="container position-relative pb-2">
+    <nav aria-label="breadcrumb" class="breadcrumb-powder">
       <ol class="breadcrumb mb-2">
         <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
-        <li class="breadcrumb-item active text-warning" aria-current="page">Contact</li>
+        <li class="breadcrumb-item active" aria-current="page">Contact SLNS Granite</li>
       </ol>
     </nav>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
       <div>
-        <span class="section-label">Direct Communication</span>
+        <span class="badge bg-white text-primary mb-2 px-3 py-1 fw-bold text-uppercase" style="border-radius: 50px;">Direct Factory Communication</span>
         <h1 class="heading-architectural text-white mb-2">Contact SLNS GRANITE</h1>
-        <p class="text-secondary mb-0">
-          Get in touch with <strong>M. OBanna</strong> for direct factory pricing, stock inquiries, and custom slab requirements.
+        <p class="mb-0" style="color: #e0f2fe; max-width: 780px;">
+          Connect directly with business owner <strong>M. OBanna</strong> for authentic factory rates, current block and slab inventory, custom cut-to-size specifications, and regional dispatch timelines.
         </p>
       </div>
       <div class="mt-3 mt-md-0">
-        <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-whatsapp-direct">
+        <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-pill-whatsapp">
           <i class="bi bi-whatsapp"></i> Instant WhatsApp Chat
         </a>
       </div>
     </div>
+  </div>
+  <div class="hero-wave-container" style="margin-top: 1.5rem;">
+    <svg class="hero-wave-svg" style="height: 50px;" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,45 C320,10 640,80 960,35 C1200,10 1360,40 1440,50 L1440,120 L0,120 Z" fill="var(--bg-powder-canvas)"/>
+    </svg>
   </div>
 </section>
 
@@ -37,16 +42,16 @@
     <div class="row g-5">
       <!-- Left Column: Business Details & Contact Channels -->
       <div class="col-lg-5">
-        <span class="section-label">Factory & Office Details</span>
-        <h2 class="section-title mb-4">Direct Contact Points</h2>
+        <span class="section-label">Verified Business Channels</span>
+        <h2 class="section-title mb-4">Direct Communication Points</h2>
 
         <!-- Owner Card -->
         <div class="contact-block-item">
           <div class="contact-icon-box"><i class="bi bi-person-fill"></i></div>
           <div>
-            <div class="contact-info-title">Business Proprietor / Owner</div>
+            <div class="contact-info-title">Business Proprietor & Executive Management</div>
             <div class="contact-info-val">{{ BUSINESS.OWNER }}</div>
-            <div class="contact-info-sub">SLNS Granite • Anantapur</div>
+            <div class="contact-info-sub">Direct owner coordination • Zero intermediate brokers</div>
           </div>
         </div>
 
@@ -54,9 +59,9 @@
         <div class="contact-block-item">
           <div class="contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
           <div>
-            <div class="contact-info-title">Phone (Click-to-Call)</div>
+            <div class="contact-info-title">Telephone Desk (Click-to-Call)</div>
             <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="contact-info-val">{{ BUSINESS.PHONE }}</a>
-            <div class="contact-info-sub">Direct line for project orders & dispatch coordination</div>
+            <div class="contact-info-sub">Direct line for project orders, dimensions & dispatch status</div>
           </div>
         </div>
 
@@ -64,11 +69,11 @@
         <div class="contact-block-item">
           <div class="contact-icon-box" style="border-color: #25d366; color: #25d366;"><i class="bi bi-whatsapp"></i></div>
           <div>
-            <div class="contact-info-title">WhatsApp Chat</div>
+            <div class="contact-info-title">WhatsApp Quick Response</div>
             <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="contact-info-val text-success">
               +{{ BUSINESS.PHONE_RAW }}
             </a>
-            <div class="contact-info-sub">Send photos, slab requirements, or project plans</div>
+            <div class="contact-info-sub">Send architectural schedules, slab specs, or site photos</div>
           </div>
         </div>
 
@@ -76,9 +81,9 @@
         <div class="contact-block-item">
           <div class="contact-icon-box"><i class="bi bi-envelope-fill"></i></div>
           <div>
-            <div class="contact-info-title">Official Email</div>
+            <div class="contact-info-title">Official Electronic Correspondence</div>
             <a href="mailto:{{ BUSINESS.EMAIL }}" class="contact-info-val">{{ BUSINESS.EMAIL }}</a>
-            <div class="contact-info-sub">Send formal tenders, architectural schedules, and inquiries</div>
+            <div class="contact-info-sub">Submit formal tender schedules, bills of quantities & RFQs</div>
           </div>
         </div>
 
@@ -86,22 +91,22 @@
         <div class="contact-block-item">
           <div class="contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
           <div>
-            <div class="contact-info-title">Facility Location</div>
+            <div class="contact-info-title">Manufacturing Facility Location</div>
             <div class="contact-info-val">{{ BUSINESS.LOCATION }}</div>
-            <div class="contact-info-sub">Central hub with road access across Andhra Pradesh & Karnataka</div>
+            <div class="contact-info-sub">Central logistical hub serving Andhra Pradesh, Karnataka & South India</div>
           </div>
         </div>
 
         <!-- Fast Action Buttons -->
-        <div class="row g-2 mt-2">
+        <div class="row g-2 mt-3">
           <div class="col-6">
             <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-gold w-100">
-              <i class="bi bi-telephone-outbound"></i> Call Now
+              <i class="bi bi-telephone-outbound me-1"></i> Call Now
             </a>
           </div>
           <div class="col-6">
-            <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-whatsapp-direct w-100">
-              <i class="bi bi-whatsapp"></i> WhatsApp
+            <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-pill-whatsapp w-100 justify-content-center">
+              <i class="bi bi-whatsapp me-1"></i> WhatsApp
             </a>
           </div>
         </div>
@@ -109,13 +114,13 @@
 
       <!-- Right Column: Enquiry Form -->
       <div class="col-lg-7">
-        <div class="form-card-dark">
+        <div class="form-card-dark bg-surface shadow-sm border border-subtle">
           <div class="d-flex align-items-center justify-content-between mb-3">
-            <h3 class="heading-architectural mb-0" style="color: var(--text-heading);">Customer Enquiry Form</h3>
-            <span class="badge bg-primary text-white"><i class="bi bi-lightning-charge-fill"></i> Direct Lead</span>
+            <h3 class="heading-architectural mb-0" style="color: var(--text-heading);">Granite Quotation Request</h3>
+            <span class="badge bg-primary text-white px-3 py-2 rounded-pill"><i class="bi bi-lightning-charge-fill me-1"></i> Direct Desk</span>
           </div>
           <p class="text-secondary small mb-4">
-            Fill in your project details. Every inquiry is recorded in our database and personally reviewed by <strong>M. OBanna</strong>.
+            Provide your required stone variety, dimensions, thickness, finish, or area in square feet. All submissions are stored in our secure database and promptly answered by <strong>M. OBanna</strong>.
           </p>
 
           <form action="{% url 'enquiries:submit' %}" method="POST" class="ajax-enquiry-form">
@@ -125,11 +130,11 @@
 
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label-dark">Customer Name *</label>
+                <label class="form-label-dark">Customer Name / Enterprise Name *</label>
                 {{ enquiry_form.name }}
               </div>
               <div class="col-md-6">
-                <label class="form-label-dark">Phone / Mobile Number *</label>
+                <label class="form-label-dark">Phone / WhatsApp Number *</label>
                 {{ enquiry_form.phone }}
               </div>
               <div class="col-md-6">
@@ -137,29 +142,29 @@
                 {{ enquiry_form.email }}
               </div>
               <div class="col-md-6">
-                <label class="form-label-dark">Product / Stone Interested In</label>
+                <label class="form-label-dark">Granite Product / Stone Variety</label>
                 {{ enquiry_form.product_interested }}
               </div>
               <div class="col-md-12">
-                <label class="form-label-dark">Required Quantity / Dimensions (e.g. 1000 sq ft, 20mm slabs)</label>
+                <label class="form-label-dark">Required Dimensions / Area (e.g. 1500 sq ft, 20mm Polished Gangsaw Slabs)</label>
                 {{ enquiry_form.quantity }}
               </div>
               <div class="col-md-12">
-                <label class="form-label-dark">Message / Specific Requirements *</label>
+                <label class="form-label-dark">Message & Technical Specifications *</label>
                 {{ enquiry_form.message }}
               </div>
               <div class="col-12 mt-4">
                 <button type="submit" class="btn btn-gold w-100 py-3">
-                  <i class="bi bi-send-fill"></i> Submit Customer Enquiry
+                  <i class="bi bi-send-fill me-1"></i> Submit Quotation Request
                 </button>
               </div>
             </div>
 
-            <div class="form-status-alert d-none"></div>
+            <div class="form-status-alert d-none mt-3"></div>
           </form>
 
-          <div class="mt-4 pt-3 border-top border-dark text-muted small d-flex justify-content-between align-items-center">
-            <span><i class="bi bi-shield-check text-warning me-1"></i> Data safely recorded in Django DB</span>
+          <div class="mt-4 pt-3 border-top border-light text-secondary small d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-shield-check text-primary me-1"></i> Recorded in SLNS Enterprise Database</span>
             <span>Response within 24 business hours</span>
           </div>
         </div>
@@ -168,30 +173,31 @@
   </div>
 </section>
 
-<!-- Map Location Placeholder -->
-<section class="section-wrapper-sm bg-darkest border-top border-dark">
+<!-- Map Location Section -->
+<section class="section-wrapper-sm bg-surface border-top border-subtle">
   <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <div>
-        <span class="section-label">Geographic Location</span>
-        <h3 class="heading-architectural text-white mb-0">Anantapur, Andhra Pradesh</h3>
+        <span class="section-label">Geographic Coordinates</span>
+        <h3 class="heading-architectural mb-0" style="color: var(--text-heading);">Anantapur, Andhra Pradesh, India</h3>
       </div>
       <a href="https://maps.google.com/?q=Anantapur,Andhra+Pradesh,India" target="_blank" rel="noopener" class="btn btn-outline-stone btn-sm">
-        <i class="bi bi-box-arrow-up-right"></i> Open in Google Maps
+        <i class="bi bi-box-arrow-up-right me-1"></i> Open in Google Maps
       </a>
     </div>
 
     <!-- Map Container -->
-    <div class="map-embed-wrapper">
+    <div class="map-embed-wrapper rounded-3 overflow-hidden shadow-sm border border-subtle">
       <iframe 
         title="SLNS Granite Anantapur Location Map"
         src="https://www.openstreetmap.org/export/embed.html?bbox=77.56%2C14.65%2C77.65%2C14.72&amp;layer=mapnik&amp;marker=14.6819%2C77.6006" 
-        loading="lazy">
+        loading="lazy"
+        style="width: 100%; height: 380px; border: 0;">
       </iframe>
     </div>
     <div class="d-flex justify-content-between align-items-center mt-3 text-secondary small">
-      <span><i class="bi bi-pin-map-fill text-warning me-1"></i> SLNS GRANITE • Anantapur District, Andhra Pradesh, India</span>
-      <span>Direct highway connectivity to Bengaluru & Hyderabad</span>
+      <span><i class="bi bi-geo-alt-fill text-primary me-1"></i> SLNS GRANITE • Anantapur District, Andhra Pradesh, India</span>
+      <span>Direct highway connectivity along Bengaluru–Hyderabad transit corridors</span>
     </div>
   </div>
 </section>

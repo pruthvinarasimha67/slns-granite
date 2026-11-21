@@ -4,44 +4,119 @@
 
 {% block content %}
 
-<!-- 1. CINEMATIC INDUSTRIAL HERO SECTION -->
-<section class="hero-industrial">
+<!-- 1. SOFT POWDER BLUE HERO SECTION (Matching FIRST reference screenshot) -->
+<section class="hero-powder-wrapper">
   <div class="container position-relative" style="z-index: 2;">
-    <div class="row align-items-center">
-      <div class="col-lg-9 col-xl-8">
-        <div class="hero-tagline-badge">
-          <i class="bi bi-diamond-fill text-primary me-1"></i>
-          <span>Granite Manufacturing & Supply • Anantapur, AP</span>
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-9">
+        
+        <!-- Small Introductory Text -->
+        <div class="hero-powder-badge">
+          ANANTAPUR • GRANITE MANUFACTURING & SUPPLY
         </div>
-        <h1 class="hero-title">
-          BUILT FROM STONE.<br>
-          <span style="color: var(--blue-primary);">MADE TO LAST.</span>
+
+        <!-- Main Heading (Sora 600/700, 48-54px, max-width ~800px) -->
+        <h1 class="hero-powder-title">
+          Premium Granite Manufacturing<br class="d-none d-md-block">
+          & Natural Stone Supply
         </h1>
-        <p class="hero-subtitle">
-          Premium Granite Manufacturing & Supply in Anantapur, Andhra Pradesh. Delivering high-density natural stone slabs, gangsaw cut-to-size dimensions, and architectural surface finishes engineered for endurance.
+        <span class="visually-hidden">BUILT FROM STONE. MADE TO LAST.</span>
+
+        <!-- Subtitle (Inter 400, 18px, white text) -->
+        <p class="hero-powder-subtitle">
+          We deliver quality granite products and natural stone solutions for residential, commercial and architectural projects.
         </p>
-        <div class="d-flex flex-wrap gap-3 align-items-center">
-          <a href="{% url 'products:catalogue' %}" class="btn btn-gold btn-lg">
-            <i class="bi bi-grid-3x3-gap-fill"></i> Explore Our Granite
-          </a>
-          <button class="btn btn-outline-gold btn-lg" data-bs-toggle="modal" data-bs-target="#quoteModal">
-            <i class="bi bi-chat-square-quote"></i> Request a Quote
+
+        <!-- Single Centered CTA Button (CONTACT US - Pill shape, white background, blue text) -->
+        <div class="d-flex justify-content-center align-items-center mb-2">
+          <button class="btn btn-hero-contact" data-bs-toggle="modal" data-bs-target="#quoteModal">
+            CONTACT US
           </button>
-          <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn btn-whatsapp-direct btn-lg ms-md-2">
-            <i class="bi bi-whatsapp"></i> Chat on WhatsApp
-          </a>
         </div>
-        <div class="d-flex align-items-center gap-4 mt-4 pt-3 border-top border-dark text-secondary small">
-          <span><i class="bi bi-check-circle-fill text-primary me-1"></i> Direct Quarry & Factory Supply</span>
-          <span><i class="bi bi-check-circle-fill text-primary me-1"></i> Custom Slab Thicknesses</span>
-          <span><i class="bi bi-check-circle-fill text-primary me-1"></i> Regional Dispatch Across AP & South India</span>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Curved Wave Transition (Custom SVG smooth flowing curve ending in white curve) -->
+  <div class="hero-wave-container">
+    <svg class="hero-wave-svg" viewBox="0 0 1440 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C320,10 680,130 1020,85 C1220,55 1350,25 1440,35 L1440,180 L0,180 Z" fill="rgba(255, 255, 255, 0.45)"/>
+      <path d="M0,110 C260,60 560,155 940,140 C1180,130 1340,80 1440,75 L1440,180 L0,180 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. "OUR PROCESS" SECTION (Clean White Section matching FIRST reference screenshot) -->
+<section class="section-wrapper bg-surface pt-4 pb-5" id="process-section" style="background-color: #ffffff;">
+  <div class="container">
+    <div class="text-center max-w-700 mx-auto mb-5">
+      <h2 class="section-title-sora">OUR PROCESS</h2>
+      <p class="section-lead-inter mx-auto">
+        From raw quarried natural granite blocks to calibrated architectural slabs, our systematic workflow ensures structural integrity and exceptional surface finishes.
+      </p>
+    </div>
+
+    <!-- 3 Clean Process Cards with Professional Industry Photos -->
+    <div class="row g-4 justify-content-center">
+      <!-- Card 1: Granite Selection -->
+      <div class="col-lg-4 col-md-6">
+        <div class="process-card-clean h-100">
+          <div class="process-card-img-wrap">
+            <img src="/media/gallery/gallery_slab_black.jpg" alt="Granite Selection at SLNS Granite" class="process-card-img">
+            <span class="process-step-badge">Step 01</span>
+          </div>
+          <div class="process-card-body">
+            <h4 class="process-card-title">Granite Selection</h4>
+            <p class="process-card-text">
+              Rigorous petrological evaluation and ultrasonic structural screening of quarried granite blocks to verify density, uniform crystal distribution, and absence of micro-fractures.
+            </p>
+          </div>
         </div>
       </div>
+
+      <!-- Card 2: Stone Processing -->
+      <div class="col-lg-4 col-md-6">
+        <div class="process-card-clean h-100">
+          <div class="process-card-img-wrap">
+            <img src="/media/gallery/gallery_mfg_cutting.jpg" alt="Stone Processing at SLNS Granite" class="process-card-img">
+            <span class="process-step-badge">Step 02</span>
+          </div>
+          <div class="process-card-body">
+            <h4 class="process-card-title">Stone Processing</h4>
+            <p class="process-card-text">
+              Precision gangsaw and diamond wire saw slicing to calibrated thicknesses (18mm, 20mm, 30mm) followed by bridge-saw squaring to millimeter dimensional tolerances.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Quality Finishing -->
+      <div class="col-lg-4 col-md-6">
+        <div class="process-card-clean h-100">
+          <div class="process-card-img-wrap">
+            <img src="/media/gallery/gallery_mfg_polishing.jpg" alt="Quality Finishing at SLNS Granite" class="process-card-img">
+            <span class="process-step-badge">Step 03</span>
+          </div>
+          <div class="process-card-body">
+            <h4 class="process-card-title">Quality Finishing</h4>
+            <p class="process-card-text">
+              Progressive multi-head abrasive polishing achieving 90+ specular gloss reflectivity, thermal flaming for non-slip outdoor paving, and custom honed or antique textures.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 pt-2">
+      <a href="{% url 'company:manufacturing' %}" class="btn btn-outline-gold">
+        View Complete 6-Stage Manufacturing Workflow <i class="bi bi-arrow-right ms-1"></i>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- 2. CORE CAPABILITIES STRIP -->
+<!-- 3. CORE CAPABILITIES STRIP -->
 <section class="stats-strip">
   <div class="container">
     <div class="row g-3">
@@ -85,8 +160,8 @@
   </div>
 </section>
 
-<!-- 3. COMPANY INTRODUCTION -->
-<section class="section-wrapper bg-darkest">
+<!-- 4. COMPANY INTRODUCTION -->
+<section class="section-wrapper bg-primary">
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
@@ -101,21 +176,21 @@
 
         <div class="row g-3 mb-4">
           <div class="col-sm-6">
-            <div class="p-3 bg-surface border border-dark rounded">
-              <span class="text-warning fw-bold d-block mb-1"><i class="bi bi-gem"></i> Natural Stone Integrity</span>
+            <div class="p-3 bg-surface border border-subtle rounded shadow-sm">
+              <span class="text-primary fw-bold d-block mb-1"><i class="bi bi-gem"></i> Natural Stone Integrity</span>
               <span class="small text-secondary">Pure igneous granite characterized by superior compressive strength and scratch resistance.</span>
             </div>
           </div>
           <div class="col-sm-6">
-            <div class="p-3 bg-surface border border-dark rounded">
-              <span class="text-warning fw-bold d-block mb-1"><i class="bi bi-geo-alt"></i> Anantapur Location</span>
+            <div class="p-3 bg-surface border border-subtle rounded shadow-sm">
+              <span class="text-primary fw-bold d-block mb-1"><i class="bi bi-geo-alt"></i> Anantapur Location</span>
               <span class="small text-secondary">Central highway connectivity serving Andhra Pradesh, Bengaluru corridor, and South Indian markets.</span>
             </div>
           </div>
         </div>
 
         <div class="d-flex gap-3">
-          <a href="{% url 'company:about' %}" class="btn btn-outline-gold">
+          <a href="{% url 'company:about' %}" class="btn btn-gold">
             Learn More About Us <i class="bi bi-arrow-right"></i>
           </a>
           <a href="tel:{{ BUSINESS.PHONE_RAW }}" class="btn btn-outline-stone">
@@ -126,14 +201,13 @@
 
       <div class="col-lg-6">
         <div class="position-relative">
-          <div class="border border-dark p-2 bg-surface rounded">
+          <div class="border border-subtle p-2 bg-surface rounded shadow-sm">
             <img src="/static/images/banner_granite_bg.jpg" alt="SLNS Granite Factory Slabs" class="img-fluid rounded w-100" style="object-fit: cover; max-height: 440px;">
           </div>
-          <!-- Decorative Stone Overlay Badge -->
-          <div class="p-3 bg-card border border-gold rounded position-absolute bottom-0 start-0 m-4 d-none d-sm-block shadow-lg" style="max-width: 280px; backdrop-filter: blur(8px);">
+          <div class="p-3 bg-surface border border-primary rounded position-absolute bottom-0 start-0 m-4 d-none d-sm-block shadow-lg" style="max-width: 280px;">
             <div class="d-flex align-items-center gap-2 mb-1">
-              <i class="bi bi-shield-fill-check text-warning"></i>
-              <strong class="text-white small">Direct Factory Pricing</strong>
+              <i class="bi bi-shield-fill-check text-primary fs-5"></i>
+              <strong style="color: var(--text-heading);" class="small">Direct Factory Pricing</strong>
             </div>
             <p class="text-secondary small mb-0">Competitive wholesale and cut-to-size rates without intermediary markups.</p>
           </div>
@@ -143,8 +217,8 @@
   </div>
 </section>
 
-<!-- 4. FEATURED GRANITE COLLECTIONS -->
-<section class="section-wrapper bg-primary">
+<!-- 5. FEATURED GRANITE COLLECTIONS -->
+<section class="section-wrapper bg-surface">
   <div class="container">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
       <div>
@@ -229,46 +303,8 @@
   </div>
 </section>
 
-<!-- 5. MANUFACTURING CAPABILITIES PREVIEW -->
-<section class="section-wrapper bg-surface border-top border-bottom border-dark">
-  <div class="container">
-    <div class="row align-items-center mb-5">
-      <div class="col-lg-8">
-        <span class="section-label">Industrial Processing Standards</span>
-        <h2 class="section-title">Precision Manufacturing & Sizing</h2>
-        <p class="section-lead">
-          Granite requires disciplined cutting technology and rigorous surface calibration. Here is how SLNS Granite processes raw natural stone blocks into architectural slabs.
-        </p>
-      </div>
-      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <a href="{% url 'company:manufacturing' %}" class="btn btn-outline-gold">
-          Detailed Process Workflow <i class="bi bi-arrow-right"></i>
-        </a>
-      </div>
-    </div>
-
-    <div class="row g-4">
-      {% for step in process_steps %}
-      <div class="col-lg-3 col-md-6">
-        <div class="process-step-card">
-          <div class="step-number-badge">0{{ step.step_number }}</div>
-          <h4 class="step-title">{{ step.title }}</h4>
-          <div class="step-subtitle">{{ step.subtitle }}</div>
-          <p class="step-desc">{{ step.description|truncatewords:20 }}</p>
-          <ul class="step-points">
-            {% for pt in step.get_points_list|slice:":2" %}
-            <li>{{ pt }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- 6. QUALITY COMMITMENT & WHY CHOOSE SLNS -->
-<section class="section-wrapper bg-darkest">
+<!-- 6. WHY CHOOSE SLNS GRANITE -->
+<section class="section-wrapper bg-primary">
   <div class="container">
     <div class="text-center max-w-700 mx-auto mb-5">
       <span class="section-label">Engineered For Endurance</span>
@@ -280,9 +316,9 @@
 
     <div class="row g-4">
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100">
-          <div class="fs-2 text-warning mb-3"><i class="bi bi-aspect-ratio-fill"></i></div>
-          <h4 class="text-white mb-2">Dimensional Precision</h4>
+        <div class="p-4 bg-surface border border-subtle rounded h-100 shadow-sm">
+          <div class="fs-2 text-primary mb-3"><i class="bi bi-aspect-ratio-fill"></i></div>
+          <h4 class="mb-2" style="color: var(--text-heading);">Dimensional Precision</h4>
           <p class="text-secondary small mb-0">
             Strict calibration ensuring uniform slab thickness across all edges (18mm, 20mm, 30mm) for seamless leveling during installation.
           </p>
@@ -290,9 +326,9 @@
       </div>
 
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100">
-          <div class="fs-2 text-warning mb-3"><i class="bi bi-brightness-high-fill"></i></div>
-          <h4 class="text-white mb-2">Mirror Polish & Specialized Finishes</h4>
+        <div class="p-4 bg-surface border border-subtle rounded h-100 shadow-sm">
+          <div class="fs-2 text-primary mb-3"><i class="bi bi-brightness-high-fill"></i></div>
+          <h4 class="mb-2" style="color: var(--text-heading);">Mirror Polish & Specialized Finishes</h4>
           <p class="text-secondary small mb-0">
             Multi-head abrasive polishing providing high reflectivity and rich depth, alongside thermal flamed and leathered anti-skid textures.
           </p>
@@ -300,9 +336,9 @@
       </div>
 
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100">
-          <div class="fs-2 text-warning mb-3"><i class="bi bi-box-seam-fill"></i></div>
-          <h4 class="text-white mb-2">Seaworthy & Road-Safe Packaging</h4>
+        <div class="p-4 bg-surface border border-subtle rounded h-100 shadow-sm">
+          <div class="fs-2 text-primary mb-3"><i class="bi bi-box-seam-fill"></i></div>
+          <h4 class="mb-2" style="color: var(--text-heading);">Seaworthy & Road-Safe Packaging</h4>
           <p class="text-secondary small mb-0">
             Robust wooden crates with vertical slab spacing and protective cushioning to eliminate micro-cracking and transit abrasion.
           </p>
@@ -310,9 +346,9 @@
       </div>
 
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100">
-          <div class="fs-2 text-warning mb-3"><i class="bi bi-geo-fill"></i></div>
-          <h4 class="text-white mb-2">Strategic Anantapur Hub</h4>
+        <div class="p-4 bg-surface border border-subtle rounded h-100 shadow-sm">
+          <div class="fs-2 text-primary mb-3"><i class="bi bi-geo-fill"></i></div>
+          <h4 class="mb-2" style="color: var(--text-heading);">Strategic Anantapur Hub</h4>
           <p class="text-secondary small mb-0">
             Well-connected transport access allowing fast road dispatch across Andhra Pradesh, Telangana, Bengaluru, and neighboring South Indian regions.
           </p>
@@ -320,9 +356,9 @@
       </div>
 
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100">
-          <div class="fs-2 text-warning mb-3"><i class="bi bi-currency-rupee"></i></div>
-          <h4 class="text-white mb-2">Direct Owner Communication</h4>
+        <div class="p-4 bg-surface border border-subtle rounded h-100 shadow-sm">
+          <div class="fs-2 text-primary mb-3"><i class="bi bi-currency-rupee"></i></div>
+          <h4 class="mb-2" style="color: var(--text-heading);">Direct Owner Communication</h4>
           <p class="text-secondary small mb-0">
             Direct coordination with business owner M. OBanna. Clear pricing, honest availability updates, and prompt technical support.
           </p>
@@ -330,9 +366,9 @@
       </div>
 
       <div class="col-lg-4 col-md-6">
-        <div class="p-4 bg-card border border-dark rounded h-100">
-          <div class="fs-2 text-warning mb-3"><i class="bi bi-shield-shaded"></i></div>
-          <h4 class="text-white mb-2">No Artificial Fillers</h4>
+        <div class="p-4 bg-surface border border-subtle rounded h-100 shadow-sm">
+          <div class="fs-2 text-primary mb-3"><i class="bi bi-shield-shaded"></i></div>
+          <h4 class="mb-2" style="color: var(--text-heading);">No Artificial Fillers</h4>
           <p class="text-secondary small mb-0">
             Authentic natural stone without synthetic color enhancements or artificial resin masking. Built from stone. Made to last.
           </p>
@@ -343,7 +379,7 @@
 </section>
 
 <!-- 7. VISUAL GALLERY PREVIEW -->
-<section class="section-wrapper bg-primary">
+<section class="section-wrapper bg-surface">
   <div class="container">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
       <div>
@@ -378,7 +414,7 @@
 </section>
 
 <!-- 8. CUSTOMER ENQUIRY & CALL TO ACTION -->
-<section class="section-wrapper bg-surface border-top border-dark" id="enquiry-section">
+<section class="section-wrapper bg-primary border-top border-subtle" id="enquiry-section">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-5">
