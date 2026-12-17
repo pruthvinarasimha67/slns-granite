@@ -175,13 +175,51 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // 6. Scroll to top button (powderbluesoft.com style)
+  // 6. Scroll to top button
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', function (e) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  // 7. Clean White Navbar Scroll Elevation
+  const navbarEl = document.getElementById('slnsNavbar');
+  if (navbarEl) {
+    const updateNavbarState = function () {
+      if (window.scrollY > 12) {
+        navbarEl.classList.add('is-scrolled');
+      } else {
+        navbarEl.classList.remove('is-scrolled');
+      }
+    };
+    updateNavbarState();
+    window.addEventListener('scroll', updateNavbarState, { passive: true });
+  }
+
+  // 8. Minimal Subtle Scroll Fade-In (respects prefers-reduced-motion)
+  const revealEls = document.querySelectorAll('.reveal-on-scroll');
+  if (revealEls.length > 0) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    } else {
+      const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    }
   }
 
 });

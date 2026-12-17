@@ -72,21 +72,21 @@
   <div class="top-notice-bar d-none d-md-block">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center">
-        <div>
+        <div class="d-flex align-items-center">
           <span class="blue-dot"></span>
-          <span><strong>{{ BUSINESS.NAME }}</strong> — Architectural Natural Stone Manufacturing & Wholesale Supply • {{ BUSINESS.LOCATION }}</span>
+          <span><strong>{{ BUSINESS.NAME }}</strong> — Architectural Natural Stone Manufacturing &amp; Supply &bull; {{ BUSINESS.LOCATION }}</span>
         </div>
-        <div class="d-flex gap-4">
-          <a href="tel:{{ BUSINESS.PHONE_RAW }}"><i class="bi bi-telephone-fill me-1" style="color: #38bdf8;"></i> {{ BUSINESS.PHONE }}</a>
-          <a href="mailto:{{ BUSINESS.EMAIL }}"><i class="bi bi-envelope-fill me-1" style="color: #38bdf8;"></i> {{ BUSINESS.EMAIL }}</a>
-          <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1 text-success"></i> WhatsApp Sales Desk</a>
+        <div class="d-flex align-items-center gap-4">
+          <a href="tel:{{ BUSINESS.PHONE_RAW }}"><i class="bi bi-telephone-fill me-1"></i> {{ BUSINESS.PHONE }}</a>
+          <a href="mailto:{{ BUSINESS.EMAIL }}"><i class="bi bi-envelope-fill me-1"></i> {{ BUSINESS.EMAIL }}</a>
+          <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="top-whatsapp-link"><i class="bi bi-whatsapp me-1"></i> WhatsApp Sales Desk</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Primary Navigation (Powder Blue Corporate Header) -->
-  <nav class="navbar navbar-expand-lg navbar-slns">
+  <!-- Primary Navigation (Clean White Architectural Header) -->
+  <nav class="navbar navbar-expand-lg navbar-slns" id="slnsNavbar">
     <div class="container">
       <a class="navbar-brand navbar-brand-slns" href="{% url 'core:home' %}">
         <div class="brand-diamond">
@@ -98,12 +98,12 @@
         </div>
       </a>
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#slnsNav" aria-controls="slnsNav" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="bi bi-list fs-1 text-white"></i>
+      <button class="navbar-toggler navbar-toggler-slns border-0" type="button" data-bs-toggle="collapse" data-bs-target="#slnsNav" aria-controls="slnsNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2"></i>
       </button>
 
       <div class="collapse navbar-collapse" id="slnsNav">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
           <li class="nav-item">
             <a class="nav-link nav-link-slns" href="{% url 'core:home' %}">Home</a>
           </li>
@@ -123,7 +123,7 @@
             <a class="nav-link nav-link-slns" href="{% url 'core:contact' %}">Contact</a>
           </li>
           <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
-            <button class="btn btn-pill-nav" data-bs-toggle="modal" data-bs-target="#quoteModal">
+            <button type="button" class="btn btn-pill-nav" data-bs-toggle="modal" data-bs-target="#quoteModal">
               <i class="bi bi-file-earmark-text me-1"></i> Request Quote
             </button>
           </li>
